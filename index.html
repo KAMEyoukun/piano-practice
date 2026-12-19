@@ -188,6 +188,107 @@
   .chords button.midi-on{background:var(--accent-soft);border-color:var(--accent)}
   @media (max-width:560px){.midi-keys{height:52px}.midi-last{font-size:1.6rem;min-width:0}}
 
+  /* mode tabs */
+  .mode-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 2px}
+  .mode-tabs button{flex:1 1 200px;padding:.85rem 1rem;font-size:1.02rem;border-radius:16px}
+  .mode-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .mode-tabs .sub{display:block;font-size:.82rem;font-weight:700;opacity:.75;margin-top:2px}
+
+  /* song mode */
+  .song{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);padding:clamp(18px,4vw,30px)}
+  .song-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline}
+  .song-head h2{font-family:"Shippori Mincho B1",serif;font-size:clamp(1.6rem,5vw,2.2rem);margin:0;letter-spacing:.05em}
+  .song-head .meta{color:var(--sub);font-weight:700}
+  .song-head .meta b{color:var(--accent)}
+  .song-lede{color:var(--sub);margin:8px 0 0;max-width:44em}
+  .song-lede b{color:var(--ink)}
+  .song h3{font-family:"Shippori Mincho B1",serif;letter-spacing:.04em;margin:26px 0 10px;font-size:1.15rem}
+  .song h3:first-of-type{margin-top:20px}
+
+  .song-chords{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  .song-chord{text-align:left;padding:16px;border-radius:16px;position:relative}
+  .song-chord .cname{font-family:"Shippori Mincho B1",serif;font-size:1.9rem;font-weight:800;line-height:1.15;display:block}
+  .song-chord .degree{color:var(--sub);font-weight:900;font-size:.85rem}
+  .song-chord .cnotes{display:block;margin-top:8px;font-weight:900}
+  .song-chord .cen{display:block;color:var(--sub);font-weight:700;font-size:.9rem}
+  .song-chord .cfinger{display:block;margin-top:8px;color:var(--sub);font-size:.9rem;font-weight:700}
+  .song-chord .ctip{display:block;margin-top:6px;font-size:.92rem}
+  .song-chord .bars-badge{position:absolute;top:14px;right:14px;background:var(--panel2);
+    border:1px solid var(--line);border-radius:99px;padding:.05rem .65rem;font-weight:900;font-size:.82rem}
+  .song-chord.selected{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .song-chord.playing{background:var(--accent-soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  .song-chord.playing .cname{color:var(--accent)}
+  .song-chord.next-up{border-style:dashed;border-color:var(--accent)}
+  .flow-arrow{align-self:center;text-align:center;color:var(--sub);font-weight:900}
+
+  .staff-wrap{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:10px 6px 2px;
+    max-width:880px;margin:0 auto}
+  .staff{width:100%;height:auto;display:block}
+  .staff .line{stroke:var(--sub);stroke-width:1}
+  .staff .barline{stroke:var(--sub);stroke-width:1.4}
+  .staff .note{fill:var(--ink)}
+  .staff .note.on{fill:var(--accent)}
+  .staff .stem{stroke:var(--ink);stroke-width:1.6}
+  .staff .bar-hl{fill:var(--accent);opacity:0}
+  .staff .bar-hl.on{opacity:.13}
+  .staff text{fill:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;
+    paint-order:stroke;stroke:var(--panel2);stroke-width:3px;stroke-linejoin:round}
+  .staff .chord-label{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:15px}
+  .staff .chord-label.on{fill:var(--accent)}
+  .staff .note-label{font-size:11px;font-weight:900;text-anchor:middle}
+  .staff .finger-label{font-size:10px;font-weight:900;fill:var(--accent);text-anchor:middle}
+  .staff .clef{font-size:40px}
+  .staff .small{font-size:10px;fill:var(--sub);font-weight:700}
+  .staff-note{color:var(--sub);font-size:.92rem;margin:8px 2px 0}
+
+  .patterns{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+  .pattern{text-align:left;padding:14px 16px;border-radius:16px}
+  .pattern .plv{color:var(--accent);font-weight:900;font-size:.85rem;display:block}
+  .pattern .pname{font-weight:900;font-size:1.05rem;display:block;margin:2px 0 4px}
+  .pattern .pdesc{display:block;color:var(--sub);font-size:.92rem;font-weight:500;line-height:1.55}
+  .pattern[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .pattern[aria-pressed="true"] .pdesc{color:var(--bg);opacity:.8}
+  .pattern[aria-pressed="true"] .plv{color:var(--bg);opacity:.75}
+
+  .song-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px;
+    background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .song-controls .play-btn{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);
+    font-size:1.05rem;padding:.8rem 1.4rem;flex:1 1 180px}
+  .song-controls .play-btn.stop{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .song-controls button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .tempo{display:flex;align-items:center;gap:8px;font-weight:900;flex:1 1 260px}
+  .tempo .val{font-size:1.4rem;min-width:2.4em;text-align:center;font-variant-numeric:tabular-nums}
+  .tempo button{width:44px;padding:0;font-size:1.2rem}
+  .tempo .pct{color:var(--sub);font-size:.88rem;white-space:nowrap}
+
+  .now-bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:16px}
+  .now-chord{font-family:"Shippori Mincho B1",serif;font-size:2.4rem;font-weight:800;line-height:1.1;min-width:3.6em}
+  .now-chord small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:.95rem;color:var(--sub);font-weight:700;display:block}
+  .beat-dots{display:flex;gap:8px}
+  .beat-dots i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:var(--panel2);display:block}
+  .beat-dots i.on{background:var(--accent);border-color:var(--accent)}
+  .beat-dots i.on.first{background:var(--ink);border-color:var(--ink)}
+  .song-stat{color:var(--sub);font-weight:700}
+  .song-stat b{color:var(--ink);font-size:1.15rem}
+
+  .target-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  .target-row .tlabel{font-weight:900}
+  .note-chip{border:2px solid var(--line);background:var(--panel2);border-radius:99px;
+    padding:.3rem .95rem;font-weight:900}
+  .note-chip small{color:var(--sub);font-weight:700;margin-left:.35em}
+  .note-chip.held{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .note-chip.done{background:var(--ok);border-color:var(--ok);color:#fff}
+  .note-chip.done small{color:#fff;opacity:.85}
+  .song-feedback{margin-top:12px;border-radius:12px;padding:10px 14px;font-weight:700;
+    background:var(--panel2);border:1px solid var(--line)}
+  .song-feedback.good{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .song-feedback.warn{background:var(--accent-soft);border-color:var(--accent)}
+  .song-tips{margin:10px 0 0;padding-left:1.3em;color:var(--sub)}
+  .song-tips li{margin:4px 0}
+  .song-tips b{color:var(--ink)}
+  @media (max-width:560px){.now-chord{font-size:1.9rem;min-width:0}.song-chord .cname{font-size:1.6rem}}
+
   .hidden{display:none!important}
 </style>
 </head>
@@ -201,12 +302,19 @@
     上から順に踏んでいけば、それで1回分。途中でやめても、そこまでが今日の練習。</p>
   </header>
 
+  <div class="mode-tabs" role="group" aria-label="モードの切り替え">
+    <button type="button" id="modeFlowBtn" aria-pressed="true">いつもの練習フロー<span class="sub">姿勢から振り返りまで、8ステップ</span></button>
+    <button type="button" id="modeSongBtn" aria-pressed="false">曲練習：JANE DOE<span class="sub">左手コード進行 Gmaj7 → A7 → Bm7</span></button>
+  </div>
+
+  <div class="flow-only">
   <div class="course" role="group" aria-label="コースの長さ">
     <span class="label">今日は</span>
     <button type="button" data-course="10" aria-pressed="false">10分・軽め</button>
     <button type="button" data-course="20" aria-pressed="true">20分・ふつう</button>
     <button type="button" data-course="30" aria-pressed="false">30分・しっかり</button>
     <span class="note">目安の時間です。タイマーは目安で、終わらなくても次へ進んでOK。</span>
+  </div>
   </div>
 
   <section class="midi" aria-label="MIDIキーボード接続">
@@ -227,6 +335,7 @@
     <div class="midi-keys" id="midiKeys" aria-hidden="true"></div>
   </section>
 
+  <div class="flow-only">
   <div class="progress-row">
     <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
     <span class="count" id="progressCount">0 / 8 ステップ</span>
@@ -241,6 +350,69 @@
       <button type="button" class="reset" id="resetBtn">最初からやり直す</button>
     </aside>
   </div>
+  </div>
+
+  <section class="song hidden" id="songMode" aria-label="曲練習 JANE DOE">
+    <div class="song-head">
+      <h2>JANE DOE</h2>
+      <span class="meta">キー <b>Bm</b> ／ 原曲テンポ <b>BPM 136</b> ／ 左手コード練習</span>
+    </div>
+    <p class="song-lede">この曲の軸は <b>Gmaj7 → A7 → Bm7</b> の循環。メロディは置いといて、
+    まずは左手でこの3つのコードを、拍に乗せて回せるようにするのが目標。
+    練習用に <b>Gmaj7（1小節）→ A7（1小節）→ Bm7（2小節）</b> の4小節ループで回します。</p>
+
+    <h3>3つのコード（左手）</h3>
+    <div class="song-chords" id="songChords"></div>
+    <p class="staff-note">カードをタップすると、そのコードだけを止まった状態で確認できます。指番号は左手：親指が1、小指が5。</p>
+
+    <h3>五線譜で見る（ヘ音記号・アルペジオの形）</h3>
+    <div class="staff-wrap" id="staffWrap"></div>
+    <p class="staff-note">音符の下がドレミ、上が左手の指番号。♯は黒鍵。3つのコードとも「ルート→3度→5度→7度」の同じ形で、
+    手を2つずつ右へずらしていくだけです。</p>
+
+    <h3>弾き方を選ぶ</h3>
+    <div class="patterns" id="songPatterns"></div>
+
+    <div class="song-controls">
+      <button type="button" class="play-btn" id="songPlayBtn">▶ カウントインして開始</button>
+      <button type="button" id="songModelBtn" aria-pressed="true">お手本の音：オン</button>
+      <button type="button" id="songClickBtn" aria-pressed="true">クリック：オン</button>
+      <div class="tempo">
+        <button type="button" id="songBpmDown" aria-label="テンポを下げる">−</button>
+        <span><span class="val" id="songBpmVal">72</span> BPM</span>
+        <button type="button" id="songBpmUp" aria-label="テンポを上げる">＋</button>
+        <input type="range" id="songBpmRange" min="50" max="136" step="1" value="72" aria-label="曲練習のテンポ">
+        <span class="pct" id="songBpmPct">原曲の53%</span>
+      </div>
+    </div>
+
+    <div class="now-bar" aria-live="polite">
+      <div class="now-chord" id="nowChord">—<small>開始すると、ここに今のコードが出ます</small></div>
+      <div class="beat-dots" id="beatDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <span class="song-stat">ループ <b id="statLoops">0</b> 周</span>
+      <span class="song-stat">構成音そろった小節 <b id="statBars">0</b></span>
+      <span class="song-stat">連続 <b id="statStreak">0</b> 小節</span>
+    </div>
+
+    <div class="target-row">
+      <span class="tlabel" id="targetLabel">今のコードの構成音：</span>
+      <span id="targetChips"></span>
+    </div>
+    <p class="song-feedback" id="songFeedback">MIDIキーボードを繋いで弾くと、構成音がそろったかどうかをここで判定します。繋がなくても、お手本を聴きながら一緒に弾けます。</p>
+    <div class="tool-btns">
+      <button type="button" id="songManualBtn">MIDIなしで1周できた</button>
+      <button type="button" id="songResetBtn">記録をリセット</button>
+    </div>
+
+    <h3>コツ</h3>
+    <ul class="song-tips">
+      <li><b>形は1つだけ。</b>Gmaj7・A7・Bm7は全部「1つ飛ばしで4音」の同じ手の形。コードが変わるたびに手を2つ右へずらすイメージ。</li>
+      <li><b>ファ♯は共通。</b>Gmaj7の7度とBm7の5度はどちらもファ♯。A7を挟んで戻ってくる音として意識すると迷子にならない。</li>
+      <li><b>Bm7の2小節目で息を整える。</b>ホームに戻った2小節目に、次のGmaj7の位置を目で確認しておく。</li>
+      <li><b>速さは後回し。</b>まずはBPM 72前後で止まらず4周。できたら4ずつ上げて、136は最後のご褒美。</li>
+      <li><b>お手本オフが本番。</b>慣れてきたら「お手本の音：オフ」にして、クリックと自分の左手だけで回してみる。</li>
+    </ul>
+  </section>
 
 </div>
 
@@ -264,9 +436,8 @@
     if(ctx && ctx.state==="suspended") ctx.resume();
     return ctx;
   }
-  function tone(freq, when, dur, vol, type){
+  function toneAt(freq, t, dur, vol, type){
     var c=audio(); if(!c) return;
-    var t=c.currentTime+(when||0);
     var o=c.createOscillator(), g=c.createGain();
     o.type=type||"triangle"; o.frequency.value=freq;
     g.gain.setValueAtTime(0.0001,t);
@@ -275,13 +446,21 @@
     o.connect(g); g.connect(c.destination);
     o.start(t); o.stop(t+(dur||1.1)+0.05);
   }
-  function click(accent){
+  function tone(freq, when, dur, vol, type){
     var c=audio(); if(!c) return;
-    var t=c.currentTime, o=c.createOscillator(), g=c.createGain();
+    toneAt(freq, c.currentTime+(when||0), dur, vol, type);
+  }
+  function clickAt(accent, t){
+    var c=audio(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
     o.type="sine"; o.frequency.value=accent?1560:1040;
     g.gain.setValueAtTime(accent?0.28:0.18,t);
     g.gain.exponentialRampToValueAtTime(0.0001,t+0.07);
     o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+0.09);
+  }
+  function click(accent){
+    var c=audio(); if(!c) return;
+    clickAt(accent, c.currentTime);
   }
   function chime(){ tone(659.25,0,1.2,0.18); tone(987.77,0.18,1.4,0.18); }
 
@@ -628,8 +807,11 @@
     var held=Object.keys(heldNotes).map(Number).sort(function(a,b){ return a-b; });
     midiHeld.innerHTML = held.length ?
       "押さえている音：<b>"+held.map(noteLabel).join("・")+"</b>" : "押さえている音：なし";
-    if(ci>=0){ midiChord.textContent=CHORDS[ci].name+" コード"; midiChord.classList.remove("hidden"); }
+    var songCi=(typeof detectSongChord==="function") ? detectSongChord() : -1;
+    if(songCi>=0){ midiChord.textContent=SONG_CHORDS[songCi].name+" コード"; midiChord.classList.remove("hidden"); }
+    else if(ci>=0){ midiChord.textContent=CHORDS[ci].name+" コード"; midiChord.classList.remove("hidden"); }
     else midiChord.classList.add("hidden");
+    if(typeof refreshSongTargets==="function") refreshSongTargets();
   }
 
   function voiceOff(m,immediate){
@@ -664,6 +846,7 @@
     delete sustainedNotes[m];
     midiLast.innerHTML=noteLabel(m)+' <small>'+NOTE_EN[m%12]+(Math.floor(m/12)-1)+' ・ 強さ '+vel+'</small>';
     voiceOn(m,vel);
+    if(typeof onSongNoteOn==="function") onSongNoteOn(m);
     applyMidiHighlights();
   }
   function midiNoteOff(m){
@@ -817,6 +1000,384 @@
   document.addEventListener("pointerdown",function(){
     if(ctx&&ctx.state==="suspended") ctx.resume();
   });
+
+  /* ---------- song mode: JANE DOE (left-hand chords) ---------- */
+  var SONG_CHORDS=[
+    { name:"Gmaj7", degree:"6のコード", bars:"1小節",
+      midis:[43,47,50,54], pcs:[7,11,2,6],
+      jp:["ソ","シ","レ","ファ♯"], en:["G","B","D","F♯"],
+      tip:"明るくて少し浮いた感じ。曲の入口。" },
+    { name:"A7", degree:"7のコード", bars:"1小節",
+      midis:[45,49,52,55], pcs:[9,1,4,7],
+      jp:["ラ","ド♯","ミ","ソ"], en:["A","C♯","E","G"],
+      tip:"次へ引っ張る力がある。Bm7へ進みたくなる音。" },
+    { name:"Bm7", degree:"1のコード（ホーム）", bars:"2小節",
+      midis:[47,50,54,57], pcs:[11,2,6,9],
+      jp:["シ","レ","ファ♯","ラ"], en:["B","D","F♯","A"],
+      tip:"落ち着く場所。2小節あるので、ここで息を整える。" }
+  ];
+  var SONG_BARS=[0,1,2,2]; /* chord index per bar of the 4-bar loop */
+  var SONG_PATTERNS=[
+    { lv:"Lv1", name:"ルートだけ", required:[0],
+      desc:"1拍目と3拍目に、コードのいちばん下の音（小指5）だけ。まずコードの変わり目に間に合うことが目標。",
+      events:[{beat:0,notes:[0]},{beat:2,notes:[0]}] },
+    { lv:"Lv2", name:"ルート＋コード", required:[0,1,2,3],
+      desc:"1拍目にルート（5）、3拍目に上の3音（3・2・1）をまとめて。いちばん「伴奏らしい」基本形。",
+      events:[{beat:0,notes:[0]},{beat:2,notes:[1,2,3]}] },
+    { lv:"Lv3", name:"アルペジオ", required:[0,1,2,3],
+      desc:"4音を下から順に1拍ずつ（5→3→2→1）。五線譜の形そのまま。指の地図ができてくる。",
+      events:[{beat:0,notes:[0]},{beat:1,notes:[1]},{beat:2,notes:[2]},{beat:3,notes:[3]}] },
+    { lv:"Lv4", name:"裏拍で刻む", required:[0,1,2,3],
+      desc:"1拍目と3拍目にルート、2拍目と4拍目の裏でコードを短く刻む。原曲のノリに近づく形。",
+      events:[{beat:0,notes:[0]},{beat:1.5,notes:[1,2,3]},{beat:2,notes:[0]},{beat:3.5,notes:[1,2,3]}] }
+  ];
+  var FINGERS=[5,3,2,1];
+
+  var appMode="flow";
+  var songBpm=72, patternIdx=0, selectedChord=0;
+  var songPlaying=false, modelOn=true, clickOn=true;
+  var currentBar=-1, currentChordIdx=0;
+  var statLoops=0, manualLoops=0, statBarsOk=0, statStreak=0, goodBarsLeft=0;
+  var barPlayed={}, barCounted=false, barAttempted=false, freePlayed={};
+  var feedbackKind="";
+  var schedId=null, rafId=null, nextStep=0, nextStepTime=0, uiQueue=[];
+
+  var songChordsEl=document.getElementById("songChords"),
+      songPatternsEl=document.getElementById("songPatterns"),
+      staffWrap=document.getElementById("staffWrap"),
+      songPlayBtn=document.getElementById("songPlayBtn"),
+      nowChordEl=document.getElementById("nowChord"),
+      beatDotsEl=document.getElementById("beatDots"),
+      targetLabelEl=document.getElementById("targetLabel"),
+      targetChipsEl=document.getElementById("targetChips"),
+      songFeedbackEl=document.getElementById("songFeedback");
+
+  function setFeedback(text,kind){
+    feedbackKind=kind||"";
+    songFeedbackEl.textContent=text;
+    songFeedbackEl.className="song-feedback"+(kind?" "+kind:"");
+  }
+  function updateStats(){
+    document.getElementById("statLoops").textContent=statLoops;
+    document.getElementById("statBars").textContent=statBarsOk;
+    document.getElementById("statStreak").textContent=statStreak;
+  }
+  function targetChordIdx(){ return songPlaying&&currentBar>=0 ? currentChordIdx : selectedChord; }
+
+  function renderSongChords(){
+    songChordsEl.innerHTML=SONG_CHORDS.map(function(c,i){
+      return '<button type="button" class="song-chord" data-song-chord="'+i+'" aria-label="'+c.name+'を選ぶ">'+
+        '<span class="bars-badge">'+c.bars+'</span>'+
+        '<span class="degree">'+c.degree+'</span>'+
+        '<span class="cname">'+c.name+'</span>'+
+        '<span class="cnotes">'+c.jp.join("・")+'</span>'+
+        '<span class="cen">'+c.en.join(" – ")+'</span>'+
+        '<span class="cfinger">左手の指：'+FINGERS.join(" → ")+'</span>'+
+        '<span class="ctip">'+c.tip+'</span></button>';
+    }).join("");
+    songChordsEl.querySelectorAll("[data-song-chord]").forEach(function(b){
+      b.onclick=function(){
+        selectedChord=parseInt(b.dataset.songChord,10);
+        freePlayed={};
+        if(!songPlaying) showNowChord(selectedChord,"選んでいるコード");
+        refreshSongTargets();
+      };
+    });
+  }
+  function renderPatterns(){
+    songPatternsEl.innerHTML=SONG_PATTERNS.map(function(p,i){
+      return '<button type="button" class="pattern" data-pattern="'+i+'" aria-pressed="'+(i===patternIdx)+'">'+
+        '<span class="plv">'+p.lv+'</span><span class="pname">'+p.name+'</span>'+
+        '<span class="pdesc">'+p.desc+'</span></button>';
+    }).join("");
+    songPatternsEl.querySelectorAll("[data-pattern]").forEach(function(b){
+      b.onclick=function(){
+        patternIdx=parseInt(b.dataset.pattern,10);
+        freePlayed={};
+        songPatternsEl.querySelectorAll("[data-pattern]").forEach(function(x){
+          x.setAttribute("aria-pressed", x===b ? "true":"false");
+        });
+        setFeedback(SONG_PATTERNS[patternIdx].lv+"「"+SONG_PATTERNS[patternIdx].name+"」で練習します。"+
+          (songPlaying?"次の小節から切り替わります。":"開始ボタンを押すと、カウントインのあと4小節ループが回ります。"));
+        refreshSongTargets();
+      };
+    });
+  }
+
+  /* staff notation (bass clef, arpeggio form) */
+  function staffNoteY(midi,en){
+    var letterIdx={C:0,D:1,E:2,F:3,G:4,A:5,B:6}[en.charAt(0)];
+    var octave=Math.floor(midi/12)-1;
+    var step=octave*7+letterIdx; /* G2 = 18 = bottom line */
+    return 89-(step-18)*5.5;
+  }
+  function renderStaff(){
+    var systems=[[0,1],[2,3]], html="";
+    systems.forEach(function(bars,sys){
+      var s='<svg class="staff" viewBox="0 0 360 128" role="img" aria-label="ヘ音記号の五線譜。'+
+        bars.map(function(b){ return SONG_CHORDS[SONG_BARS[b]].name; }).join("と")+'の構成音">';
+      bars.forEach(function(bar,bi){
+        var barX=44+bi*154;
+        s+='<rect class="bar-hl" data-bar-hl="'+bar+'" x="'+barX+'" y="34" width="154" height="68" rx="6"/>';
+      });
+      [45,56,67,78,89].forEach(function(y){
+        s+='<line class="line" x1="8" x2="352" y1="'+y+'" y2="'+y+'"/>';
+      });
+      s+='<text class="clef" x="4" y="82">𝄢</text>';
+      if(sys===0){
+        s+='<text x="36" y="62" text-anchor="middle" font-size="16" font-weight="900">4</text>'+
+           '<text x="36" y="86" text-anchor="middle" font-size="16" font-weight="900">4</text>';
+      }
+      bars.forEach(function(bar,bi){
+        var ci=SONG_BARS[bar], c=SONG_CHORDS[ci], barX=44+bi*154;
+        s+='<text class="chord-label" data-bar-label="'+bar+'" x="'+(barX+6)+'" y="22">'+c.name+'</text>';
+        s+='<text class="small" x="'+(barX+150)+'" y="125" text-anchor="end">'+(bar+1)+'小節目</text>';
+        c.midis.forEach(function(m,ni){
+          var x=barX+34+ni*34, y=staffNoteY(m,c.en[ni]);
+          if(c.en[ni].indexOf("♯")>=0)
+            s+='<text x="'+(x-15)+'" y="'+(y+5)+'" font-size="15" font-weight="900">♯</text>';
+          s+='<line class="stem" x1="'+(x+6.5)+'" x2="'+(x+6.5)+'" y1="'+y+'" y2="'+(y-30)+'"/>';
+          s+='<ellipse class="note" data-bar-note="'+bar+'" data-note-idx="'+ni+'" cx="'+x+'" cy="'+y+
+             '" rx="7" ry="5" transform="rotate(-15 '+x+' '+y+')"/>';
+          s+='<text class="finger-label" x="'+x+'" y="'+(y-36)+'">'+FINGERS[ni]+'</text>';
+          s+='<text class="note-label" x="'+x+'" y="112">'+c.jp[ni]+'</text>';
+        });
+        s+='<line class="barline" x1="'+(barX+154)+'" x2="'+(barX+154)+'" y1="45" y2="89"/>';
+      });
+      s+='<line class="barline" x1="44" x2="44" y1="45" y2="89"/>';
+      s+='</svg>';
+      html+=s;
+    });
+    staffWrap.innerHTML=html;
+  }
+
+  function showNowChord(ci,sub){
+    var c=SONG_CHORDS[ci];
+    nowChordEl.innerHTML=c.name+"<small>"+sub+"："+c.jp.join("・")+"</small>";
+  }
+  function refreshSongTargets(){
+    if(!targetChipsEl) return;
+    var ci=targetChordIdx(), c=SONG_CHORDS[ci];
+    targetLabelEl.textContent=(songPlaying&&currentBar>=0?"今のコード":"選んでいるコード")+
+      "（"+c.name+"）の構成音：";
+    var played=(songPlaying&&currentBar>=0)?barPlayed:freePlayed;
+    targetChipsEl.innerHTML=c.jp.map(function(jp,i){
+      var held=false;
+      Object.keys(heldNotes).forEach(function(m){ if(m%12===c.pcs[i]) held=true; });
+      var cls=played[i]?"done":(held?"held":"");
+      return '<span class="note-chip '+cls+'">'+jp+'<small>'+c.en[i]+'・指'+FINGERS[i]+'</small></span>';
+    }).join(" ");
+    songChordsEl.querySelectorAll("[data-song-chord]").forEach(function(b){
+      var i=parseInt(b.dataset.songChord,10);
+      b.classList.toggle("selected", i===selectedChord&&!songPlaying);
+      b.classList.toggle("playing", songPlaying&&currentBar>=0&&i===currentChordIdx);
+      var nextCi=songPlaying&&currentBar>=0?SONG_BARS[(currentBar+1)%4]:-1;
+      b.classList.toggle("next-up", i===nextCi&&i!==currentChordIdx);
+    });
+    if(appMode==="song"){
+      var wrong=[];
+      Object.keys(heldNotes).forEach(function(m){
+        if(c.pcs.indexOf(m%12)<0) wrong.push(noteLabel(Number(m)));
+      });
+      if(wrong.length)
+        setFeedback("今のコード（"+c.name+"）の構成音じゃない音："+wrong.join("・")+
+          "。構成音は "+c.jp.join("・")+" です。","warn");
+      else if(feedbackKind==="warn")
+        setFeedback(songPlaying?"いい感じ。そのまま次のコードへ。":"構成音は "+c.jp.join("・")+"。左手で押さえてみて。");
+    }
+  }
+  function detectSongChord(){
+    var pcs={};
+    Object.keys(heldNotes).forEach(function(m){ pcs[m%12]=true; });
+    if(Object.keys(pcs).length!==4) return -1;
+    for(var i=0;i<SONG_CHORDS.length;i++){
+      var ok=true;
+      for(var j=0;j<4;j++){ if(!pcs[SONG_CHORDS[i].pcs[j]]){ ok=false; break; } }
+      if(ok) return i;
+    }
+    return -1;
+  }
+  function requiredDone(played){
+    return SONG_PATTERNS[patternIdx].required.every(function(i){ return played[i]; });
+  }
+  function onSongNoteOn(m){
+    if(appMode!=="song") return;
+    var c=SONG_CHORDS[targetChordIdx()];
+    var idx=c.pcs.indexOf(m%12);
+    if(songPlaying&&currentBar>=0){
+      barAttempted=true;
+      if(idx>=0) barPlayed[idx]=true;
+      if(idx>=0&&!barCounted&&requiredDone(barPlayed)){
+        barCounted=true; statBarsOk++; statStreak++; goodBarsLeft=1; updateStats();
+        setFeedback(c.name+" の構成音、そろった。連続 "+statStreak+" 小節。","good");
+        if(statStreak>0&&statStreak%4===0) chime();
+      }
+    } else if(idx>=0){
+      freePlayed[idx]=true;
+      if(requiredDone(freePlayed)){
+        setFeedback(c.name+" の構成音がそろいました。開始ボタンで、拍に乗せて回してみよう。","good");
+        setTimeout(function(){ freePlayed={}; refreshSongTargets(); },1400);
+      }
+    }
+  }
+
+  /* playback scheduler (8th-note steps, 1-bar count-in, 4-bar loop) */
+  function scheduleStep(step,time){
+    var beatDur=60/songBpm;
+    if(step<8){ /* count-in */
+      if(step%2===0){
+        if(clickOn) clickAt(step===0,time);
+        uiQueue.push({time:time,kind:"count",beat:step/2});
+      }
+      return;
+    }
+    var s=step-8, bar=Math.floor(s/8)%4, eighth=s%8, beat=eighth/2;
+    var ci=SONG_BARS[bar], c=SONG_CHORDS[ci];
+    if(clickOn&&eighth%2===0) clickAt(eighth===0,time);
+    if(modelOn){
+      SONG_PATTERNS[patternIdx].events.forEach(function(ev){
+        if(ev.beat!==beat) return;
+        ev.notes.forEach(function(ni){
+          var isRoot=ni===0&&ev.notes.length===1;
+          toneAt(noteFreq(c.midis[ni]),time,beatDur*(patternIdx===3?0.9:1.9),isRoot?0.24:0.14);
+        });
+      });
+    }
+    uiQueue.push({time:time,kind:"step",bar:bar,beat:beat,ci:ci,loop:Math.floor(s/32)});
+  }
+  function applyUi(e){
+    var dots=beatDotsEl.querySelectorAll("i");
+    if(e.kind==="count"){
+      nowChordEl.innerHTML="カウントイン<small>あと "+(4-e.beat)+" 拍で Gmaj7 から</small>";
+      dots.forEach(function(d,i){
+        d.classList.toggle("on",i===e.beat);
+        d.classList.toggle("first",i===0);
+      });
+      return;
+    }
+    dots.forEach(function(d,i){
+      d.classList.toggle("on",i===Math.floor(e.beat));
+      d.classList.toggle("first",i===0);
+    });
+    document.querySelectorAll("[data-bar-note]").forEach(function(n){
+      n.classList.toggle("on",
+        parseInt(n.dataset.barNote,10)===e.bar&&
+        parseInt(n.dataset.noteIdx,10)===Math.floor(e.beat));
+    });
+    if(e.beat===0){
+      if(currentBar>=0&&barAttempted&&!barCounted) statStreak=0;
+      if(e.bar===0){ statLoops=manualLoops+e.loop; }
+      currentBar=e.bar; currentChordIdx=e.ci;
+      barPlayed={}; barCounted=false; barAttempted=false;
+      updateStats();
+      showNowChord(e.ci,(e.bar+1)+"小節目／次は "+SONG_CHORDS[SONG_BARS[(e.bar+1)%4]].name);
+      document.querySelectorAll("[data-bar-hl]").forEach(function(r){
+        r.classList.toggle("on",parseInt(r.dataset.barHl,10)===e.bar);
+      });
+      document.querySelectorAll("[data-bar-label]").forEach(function(r){
+        r.classList.toggle("on",parseInt(r.dataset.barLabel,10)===e.bar);
+      });
+      if(feedbackKind==="good"&&goodBarsLeft>0){ goodBarsLeft--; }
+      else
+        setFeedback(SONG_PATTERNS[patternIdx].lv+"「"+SONG_PATTERNS[patternIdx].name+"」で回しています。"+
+          (modelOn?"お手本に重ねて左手を弾いてみて。":"クリックと自分の左手だけ。次のコードを先読みして。"));
+    }
+    refreshSongTargets();
+  }
+  function uiLoop(){
+    if(!songPlaying) return;
+    var c=audio();
+    if(c){
+      while(uiQueue.length&&uiQueue[0].time<=c.currentTime) applyUi(uiQueue.shift());
+    }
+    rafId=requestAnimationFrame(uiLoop);
+  }
+  function startSong(){
+    var c=audio(); if(!c) return;
+    songPlaying=true; currentBar=-1; uiQueue=[];
+    nextStep=0; nextStepTime=c.currentTime+0.1;
+    songPlayBtn.textContent="■ 止める";
+    songPlayBtn.classList.add("stop");
+    setFeedback("カウントインのあと、Gmaj7 から4小節ループが始まります。");
+    schedId=setInterval(function(){
+      while(nextStepTime<c.currentTime+0.14){
+        scheduleStep(nextStep,nextStepTime);
+        nextStepTime+=60/songBpm/2;
+        nextStep++;
+      }
+    },25);
+    uiLoop();
+  }
+  function stopSong(){
+    if(!songPlaying) return;
+    songPlaying=false;
+    if(schedId){ clearInterval(schedId); schedId=null; }
+    if(rafId){ cancelAnimationFrame(rafId); rafId=null; }
+    uiQueue=[]; currentBar=-1; barPlayed={}; barAttempted=false;
+    songPlayBtn.textContent="▶ カウントインして開始";
+    songPlayBtn.classList.remove("stop");
+    beatDotsEl.querySelectorAll("i").forEach(function(d){ d.classList.remove("on"); });
+    document.querySelectorAll("[data-bar-hl],[data-bar-label],[data-bar-note]").forEach(function(n){
+      n.classList.remove("on");
+    });
+    showNowChord(selectedChord,"選んでいるコード");
+    setFeedback("止めました。ループ "+statLoops+" 周、構成音がそろった小節は "+statBarsOk+" 小節。");
+    refreshSongTargets();
+  }
+
+  function setSongBpm(v){
+    songBpm=Math.max(50,Math.min(136,v));
+    document.getElementById("songBpmVal").textContent=songBpm;
+    document.getElementById("songBpmRange").value=songBpm;
+    document.getElementById("songBpmPct").textContent="原曲の"+Math.round(songBpm/136*100)+"%";
+  }
+  document.getElementById("songBpmDown").onclick=function(){ setSongBpm(songBpm-4); };
+  document.getElementById("songBpmUp").onclick=function(){ setSongBpm(songBpm+4); };
+  document.getElementById("songBpmRange").oninput=function(){ setSongBpm(parseInt(this.value,10)); };
+  songPlayBtn.onclick=function(){ songPlaying?stopSong():startSong(); };
+  document.getElementById("songModelBtn").onclick=function(){
+    modelOn=!modelOn;
+    this.setAttribute("aria-pressed",modelOn?"true":"false");
+    this.textContent="お手本の音："+(modelOn?"オン":"オフ");
+  };
+  document.getElementById("songClickBtn").onclick=function(){
+    clickOn=!clickOn;
+    this.setAttribute("aria-pressed",clickOn?"true":"false");
+    this.textContent="クリック："+(clickOn?"オン":"オフ");
+  };
+  document.getElementById("songManualBtn").onclick=function(){
+    manualLoops++; statLoops++; updateStats();
+    setFeedback("1周できた記録をつけました。合計 "+statLoops+" 周。","good");
+  };
+  document.getElementById("songResetBtn").onclick=function(){
+    statLoops=0; manualLoops=0; statBarsOk=0; statStreak=0; updateStats();
+    setFeedback("記録をリセットしました。");
+  };
+
+  function setMode(mode){
+    appMode=mode;
+    document.getElementById("modeFlowBtn").setAttribute("aria-pressed",mode==="flow"?"true":"false");
+    document.getElementById("modeSongBtn").setAttribute("aria-pressed",mode==="song"?"true":"false");
+    document.querySelectorAll(".flow-only").forEach(function(el){
+      el.classList.toggle("hidden",mode!=="flow");
+    });
+    document.getElementById("songMode").classList.toggle("hidden",mode!=="song");
+    if(mode!=="song"){ stopSong(); stopMetro(); }
+    else{
+      showNowChord(selectedChord,"選んでいるコード");
+      refreshSongTargets();
+      document.getElementById("songMode").scrollIntoView({behavior:"smooth",block:"start"});
+    }
+  }
+  document.getElementById("modeFlowBtn").onclick=function(){ setMode("flow"); };
+  document.getElementById("modeSongBtn").onclick=function(){ setMode("song"); };
+
+  renderSongChords();
+  renderPatterns();
+  renderStaff();
+  setSongBpm(72);
+  updateStats();
+  refreshSongTargets();
 
   /* ---------- render ---------- */
   function renderList(){
