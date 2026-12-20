@@ -309,7 +309,7 @@
       <h2>MIDIキーボード</h2>
       <span class="midi-status" id="midiStatus" role="status"><i></i>未接続</span>
       <span class="spacer"></span>
-      <button type="button" id="midiSoundBtn" aria-pressed="true">ページの音：オン</button>
+      <button type="button" id="midiSoundBtn" aria-pressed="false">ページの音：オフ</button>
       <button type="button" id="midiBtn">接続する</button>
     </div>
     <p class="midi-msg" id="midiMsg">キーボードをUSBで繋いで「接続する」を押すと、弾いた音がここに表示されます。スケール・和音のステップでも、弾いた鍵盤と和音が光ります。</p>
@@ -738,7 +738,7 @@
   /* ---------- MIDI keyboard ---------- */
   var NOTE_JP=["ド","ド♯","レ","レ♯","ミ","ファ","ファ♯","ソ","ソ♯","ラ","ラ♯","シ"];
   var NOTE_EN=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
-  var midiAccess=null, midiSound=true, pedalDown=false;
+  var midiAccess=null, midiSound=false, pedalDown=false;
   var heldNotes={}, sustainedNotes={}, midiVoices={}, midiKeyEls={};
   var midiBtn=document.getElementById("midiBtn"),
       midiStatus=document.getElementById("midiStatus"),
