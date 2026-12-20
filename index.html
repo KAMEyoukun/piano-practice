@@ -49,10 +49,6 @@
   .lede{color:var(--sub);margin:0;max-width:38em}
   .lede b{color:var(--ink)}
 
-  .course{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 6px}
-  .course .label{font-weight:900;margin-right:2px}
-  .course button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .course .note{color:var(--sub);font-size:.9rem}
 
   .progress-row{display:flex;align-items:center;gap:12px;margin:14px 0 18px}
   .progress{flex:1;height:10px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
@@ -307,14 +303,6 @@
     <button type="button" id="modeSongBtn" aria-pressed="false">曲練習：JANE DOE<span class="sub">左手コード進行 Gmaj7 → A7 → Bm7</span></button>
   </div>
 
-  <div class="flow-only">
-  <div class="course" role="group" aria-label="コースの長さ">
-    <span class="label">今日は</span>
-    <button type="button" data-course="10" aria-pressed="false">10分・軽め</button>
-    <button type="button" data-course="20" aria-pressed="true">20分・ふつう</button>
-    <button type="button" data-course="30" aria-pressed="false">30分・しっかり</button>
-  </div>
-  </div>
 
   <section class="midi" aria-label="MIDIキーボード接続">
     <div class="midi-head">
@@ -466,7 +454,7 @@
   /* ---------- data ---------- */
   var STEPS=[
     { title:"姿勢とセッティング", purpose:"まず、体を楽にする。ここが雑だと全部力む。",
-      mins:{10:1,20:1,30:2},
+      mins:1,
       todo:[
         "椅子の高さ：肘がほぼ90度で、鍵盤に手が自然に乗る高さにする。",
         "足の裏を床にぺったりつける。ペダルに右足を軽く添える。",
@@ -475,7 +463,7 @@
       ],
       goal:"肩に力が入っていないこと。それだけで合格。" },
     { title:"ウォームアップ", purpose:"指を起こす。速さはいらない、ほぐすだけ。",
-      mins:{10:1,20:2,30:3},
+      mins:2,
       todo:[
         "両手の指を1本ずつ、ゆっくり曲げ伸ばしする。手首も回す。",
         "右手の5指をド・レ・ミ・ファ・ソに置き、1→2→3→4→5→4→3→2→1と順に押す。3往復。",
@@ -484,7 +472,7 @@
       ],
       goal:"指が「起きてきた」感じがすれば十分。" },
     { title:"リズム", purpose:"拍に乗る感覚を作る。音程より先に、時間。",
-      mins:{10:1,20:3,30:4}, tool:"metronome",
+      mins:3, tool:"metronome",
       todo:[
         "メトロノームを60くらいにして、まず手拍子で4拍を数える。1拍目だけ少し強く。",
         "右手の人差し指1本で、拍に合わせてドを押し続ける。8小節（32拍）。",
@@ -493,7 +481,7 @@
       ],
       goal:"8小節、拍から大きく外れずに続けられたらOK。" },
     { title:"5指とスケール", purpose:"指の地図を作る。今日はハ長調だけでいい。",
-      mins:{10:2,20:4,30:6}, tool:"scale",
+      mins:4, tool:"scale",
       todo:[
         "右手：ド（1）レ（2）ミ（3）ファ（1・くぐる）ソ（2）ラ（3）シ（4）ド（5）。下りは逆順で、ファのあとミで3をかぶせる。",
         "左手：ド（5）レ（4）ミ（3）ファ（2）ソ（1）ラ（3・かぶせる）シ（2）ド（1）。",
@@ -502,7 +490,7 @@
       ],
       goal:"指番号を思い出さなくても手が動くところまで。" },
     { title:"和音", purpose:"曲の土台。C・F・G・Amの4つで大抵の曲は回る。",
-      mins:{10:1,20:3,30:4}, tool:"chords",
+      mins:3, tool:"chords",
       todo:[
         "下のボタンで音を確認しながら、C（ドミソ）→ Am（ラドミ）→ F（ファラド）→ G（ソシレ）を右手で押さえる。",
         "左手は根音だけ（ド／ラ／ファ／ソ）を1つずつ添える。",
@@ -511,7 +499,7 @@
       ],
       goal:"C→Am→F→Gが、考えなくても手の形で出てくること。" },
     { title:"苦手箇所ループ", purpose:"曲全体じゃなく、つまずく2小節だけを直す。",
-      mins:{10:2,20:4,30:6}, tool:"counter",
+      mins:4, tool:"counter",
       todo:[
         "今練習している曲で、いちばんつまずく場所を2小節だけ切り取る。曲がなければスケールの苦手な指の動きで代用。",
         "いつもの半分くらいの速さで弾く。止まらずに弾けたら下の「できた」を押す。",
@@ -520,7 +508,7 @@
       ],
       goal:"5回連続成功。できなくても、どこで止まるか分かったら収穫。" },
     { title:"曲を通す", purpose:"仕上げは通し。間違えても止まらないのが練習。",
-      mins:{10:1,20:2,30:4},
+      mins:2,
       todo:[
         "練習中の曲を最初から最後まで、止まらずに弾く。間違えた音は置いていく。",
         "拍だけは止めない。分からなくなったら次の小節の頭から入る。",
@@ -529,7 +517,7 @@
       ],
       goal:"最後まで到達すること。完成度は問わない。" },
     { title:"振り返り", purpose:"次回、迷わず始められるように1行残す。",
-      mins:{10:1,20:1,30:1}, tool:"memo",
+      mins:1, tool:"memo",
       todo:[
         "今日触った音・曲をひとことで書く。",
         "次回いちばん最初にやることを1つだけ決める（例：Gの和音から）。",
@@ -539,7 +527,7 @@
   ];
 
   /* ---------- state ---------- */
-  var course=20, current=0, done={}, finished=false;
+  var current=0, done={}, finished=false;
   var remaining={}, timerId=null, timerRunning=false;
   var memoText="";
 
@@ -548,7 +536,7 @@
   var progressBar=document.getElementById("progressBar");
   var progressCount=document.getElementById("progressCount");
 
-  function minsOf(i){ return STEPS[i].mins[course]; }
+  function minsOf(i){ return STEPS[i].mins; }
   function fmt(sec){ var m=Math.floor(sec/60), s=sec%60; return m+":"+(s<10?"0":"")+s; }
   function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
@@ -1458,16 +1446,6 @@
     render(); window.scrollTo({top:0,behavior:"smooth"});
   }
 
-  document.querySelectorAll("[data-course]").forEach(function(b){
-    b.onclick=function(){
-      course=parseInt(b.dataset.course,10);
-      document.querySelectorAll("[data-course]").forEach(function(x){
-        x.setAttribute("aria-pressed", x===b ? "true":"false");
-      });
-      remaining={};
-      render();
-    };
-  });
   document.getElementById("resetBtn").onclick=resetAll;
 
   render();
