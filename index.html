@@ -229,6 +229,8 @@
   .staff .beam{fill:var(--ink)}
   .staff .dot{fill:var(--ink)}
   .staff .keyflat{font-size:46px;font-weight:700}
+  .staff .keysharp{font-size:38px;font-weight:700}
+  .staff .accidental{font-size:36px;font-weight:700}
   .staff .rest{font-size:54px;text-anchor:middle}
   .staff text{fill:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;
     paint-order:stroke;stroke:var(--panel2);stroke-width:3px;stroke-linejoin:round}
@@ -294,7 +296,7 @@
 
   <div class="mode-tabs" role="group" aria-label="モードの切り替え">
     <button type="button" id="modeFlowBtn" aria-pressed="true">いつもの練習フロー<span class="sub">姿勢から振り返りまで、8ステップ</span></button>
-    <button type="button" id="modeSongBtn" aria-pressed="false">曲練習<span class="sub">きらきら星・ハッピーバースデー・猫踏んじゃった・チューリップ・かえるのうた</span></button>
+    <button type="button" id="modeSongBtn" aria-pressed="false">曲練習<span class="sub">全9曲、五線譜とドレミつき</span></button>
   </div>
 
 
@@ -340,6 +342,10 @@
       <button type="button" data-song-id="neko" aria-pressed="false">猫踏んじゃった<span class="sub">28音 ／ 4分の4拍子 ／ ファ以外は黒鍵</span></button>
       <button type="button" data-song-id="tulip" aria-pressed="false">チューリップ<span class="sub">38音 ／ 4分の4拍子 ／ 黒鍵なし</span></button>
       <button type="button" data-song-id="frog" aria-pressed="false">かえるのうた<span class="sub">29音 ／ 4分の4拍子 ／ 黒鍵なし・休符あり</span></button>
+      <button type="button" data-song-id="mary" aria-pressed="false">メリーさんのひつじ<span class="sub">26音 ／ 4分の4拍子 ／ 黒鍵なし</span></button>
+      <button type="button" data-song-id="alps" aria-pressed="false">アルプス一万尺<span class="sub">27音 ／ 4分の4拍子 ／ ファ♯だけ黒鍵</span></button>
+      <button type="button" data-song-id="elise" aria-pressed="false">エリーゼのために<span class="sub">35音 ／ 冒頭フレーズ ／ レ♯・ソ♯が黒鍵</span></button>
+      <button type="button" data-song-id="canon" aria-pressed="false">カノン<span class="sub">16音 ／ 4分の4拍子 ／ ファ♯だけ黒鍵</span></button>
     </div>
     <div class="song-head">
       <h2 id="songTitle">きらきら星</h2>
@@ -1148,6 +1154,134 @@
         "<b>間違えても大丈夫。</b>判定は止まらず待ってくれます。次に弾く音は光り続けているので、落ち着いて探して。"
       ],
       state:{pos:0,completed:false,streak:0,best:0,miss:0,loops:0,bpm:96}
+    },
+    { id:"mary", title:"メリーさんのひつじ",
+      meta:'ハ長調 ／ 4分の4拍子 ／ <b>右手メロディ</b>',
+      lede:'使う音は <b>ド・レ・ミ・ソ</b> の4つだけ。黒鍵はなし。'+
+        '五線譜の音符の下にドレミが書いてあるので、読めなくても大丈夫。'+
+        '<b>光っている音が「次に弾く音」</b>です。MIDIキーボードでも、下の鍵盤タップでも判定します。',
+      staffNote:"音符の下がドレミ。白い音符は2拍のばし、最後のドだけ棒のない白い音符で4拍のばして終わりです。弾けた音は緑に変わります。",
+      startFeedback:"光っている「ミ」から弾いてみて。速さは自由、自分のペースで1音ずつ。MIDIキーボードを繋げば実機でも判定します。",
+      firstHint:"最初はミから",
+      beatsPerBar:4, timeSig:[4,4], keyFlats:0,
+      jp:{60:"ド",62:"レ",64:"ミ",67:"ソ"},
+      bars:[
+        [[64,1],[62,1],[60,1],[62,1]], [[64,1],[64,1],[64,2]],
+        [[62,1],[62,1],[62,2]], [[64,1],[67,1],[67,2]],
+        [[64,1],[62,1],[60,1],[62,1]], [[64,1],[64,1],[64,1],[64,1]],
+        [[62,1],[62,1],[64,1],[62,1]], [[60,4]]
+      ],
+      systems:[[0,1,2,3],[4,5,6,7]],
+      systemLabels:[
+        "1段目：ミレドレ　ミミミー　レレレー　ミソソー",
+        "2段目：ミレドレ　ミミミミ　レレミレ　ドーーー"
+      ],
+      tips:[
+        "<b>手の置き方。</b>親指をドに置くと、中指がミ、小指がソに届きます。手を動かさずに全部弾けます。",
+        "<b>同じ音が3回続くところ。</b>ミミミー、レレレーと、3回目だけ長くのばします。数えながら弾くと安定します。",
+        "<b>1段目と2段目は出だしが同じ。</b>ミレドレから始まって、後半の終わり方が違うだけです。",
+        "<b>最後のドは4拍。</b>棒のない白い音符。長くのばして、きれいに終わりましょう。",
+        "<b>間違えても大丈夫。</b>判定は止まらず待ってくれます。次に弾く音は光り続けているので、落ち着いて探して。"
+      ],
+      state:{pos:0,completed:false,streak:0,best:0,miss:0,loops:0,bpm:88}
+    },
+    { id:"alps", title:"アルプス一万尺",
+      meta:'ト長調 ／ 4分の4拍子 ／ <b>右手メロディ</b>',
+      lede:'使う音は <b>レ・ミ・ファ♯・ソ・ラ・シ・高いド</b>。黒鍵は<b>ファ♯の1つだけ</b>（ファのすぐ右隣）。'+
+        '五線譜の音符の下にドレミが書いてあるので、読めなくても大丈夫。'+
+        '<b>光っている音が「次に弾く音」</b>です。MIDIキーボードでも、下の鍵盤タップでも判定します。',
+      staffNote:"音符の下がドレミ。白い音符は2拍のばし、最後のソだけ棒のない白い音符で4拍のばして終わりです。五線の左の♯は「ファは半音上げる（黒鍵）」という印です。弾けた音は緑に変わります。",
+      startFeedback:"光っている「ソ」から弾いてみて。速さは自由、自分のペースで1音ずつ。MIDIキーボードを繋げば実機でも判定します。",
+      firstHint:"最初はソから",
+      beatsPerBar:4, timeSig:[4,4], keyFlats:0, keySharps:1,
+      jp:{62:"レ",64:"ミ",66:"ファ♯",67:"ソ",69:"ラ",71:"シ",72:"ド"},
+      bars:[
+        [[67,1],[67,1],[69,1],[71,1]], [[67,1],[71,1],[69,1],[62,1]],
+        [[67,1],[67,1],[69,1],[71,1]], [[67,2],[66,2]],
+        [[67,1],[67,1],[69,1],[71,1]], [[72,1],[71,1],[69,1],[67,1]],
+        [[66,1],[62,1],[64,1],[66,1]], [[67,4]]
+      ],
+      systems:[[0,1,2,3],[4,5,6,7]],
+      systemLabels:[
+        "1段目：アルプス一万尺　こやりの上で",
+        "2段目：アルペン踊りを　さあ踊りましょう"
+      ],
+      tips:[
+        "<b>ソソラシが基本の形。</b>1段目も2段目もこの形から始まります。まずここを覚えると楽になります。",
+        "<b>レへ跳ぶところ。</b>2小節目の最後と7小節目に、低いレが出てきます。真ん中のドのすぐ右隣です。跳ぶ前に場所を目で確認して。",
+        "<b>ファ♯は黒鍵1つだけ。</b>ファの鍵盤のすぐ右隣の黒鍵。1段目の終わりと、最後のフレーズに出てきます。",
+        "<b>高いドは1回だけ。</b>2段目の「アルペン」のところ。シのすぐ右隣です。",
+        "<b>間違えても大丈夫。</b>判定は止まらず待ってくれます。次に弾く音は光り続けているので、落ち着いて探して。"
+      ],
+      state:{pos:0,completed:false,streak:0,best:0,miss:0,loops:0,bpm:92}
+    },
+    { id:"elise", title:"エリーゼのために",
+      meta:'イ短調 ／ 冒頭フレーズ ／ <b>右手メロディ</b>',
+      lede:'あの有名な冒頭のフレーズです。使う音は <b>ド・ミ・ソ♯・ラ・シ・レ・レ♯・高いミ</b> で、'+
+        '黒鍵は<b>レ♯とソ♯</b>。低いドから高いミまで大きく跳ぶので、最初はゆっくり場所を確認しながら。'+
+        '<b>光っている音が「次に弾く音」</b>です。MIDIキーボードでも、下の鍵盤タップでも判定します。',
+      staffNote:"音符の下がドレミ。棒に旗のついた短い音は速く、旗のない音はその2倍の長さです。𝄽は短く休む印。音符の左の♯は、その音を半音上げて黒鍵で弾く印です。本来は8分の3拍子で、読みやすく2小節分を1つにまとめた簡略版です。弾けた音は緑に変わります。",
+      startFeedback:"光っている「高いミ」から。ミ・レ♯を2回繰り返す、あの出だしです。速さは自由、自分のペースで1音ずつ。MIDIキーボードを繋げば実機でも判定します。",
+      firstHint:"最初は高いミから",
+      beatsPerBar:3, timeSig:[6,8], keyFlats:0, noBeam:true,
+      accidentals:{68:true,75:true},
+      jp:{60:"ド",64:"ミ",68:"ソ♯",69:"ラ",71:"シ",72:"ド",74:"レ",75:"レ♯",76:"ミ"},
+      bars:[
+        [[76,0.5],[75,0.5],[76,0.5],[75,0.5],[76,0.5],[71,0.5]],
+        [[74,0.5],[72,0.5],[69,1],[0,0.5],[60,0.5]],
+        [[64,0.5],[69,0.5],[71,1],[0,0.5],[64,0.5]],
+        [[68,0.5],[71,0.5],[72,1],[0,0.5],[64,0.5]],
+        [[76,0.5],[75,0.5],[76,0.5],[75,0.5],[76,0.5],[71,0.5]],
+        [[74,0.5],[72,0.5],[69,1],[0,0.5],[60,0.5]],
+        [[64,0.5],[69,0.5],[71,1],[0,0.5],[64,0.5]],
+        [[72,0.5],[71,0.5],[69,2]]
+      ],
+      systems:[[0,1],[2,3],[4,5],[6,7]],
+      systemLabels:[
+        "1段目：ミレ♯ミレ♯ミシ　レドラド",
+        "2段目：ミラシミソ♯シドミ",
+        "3段目：ミレ♯ミレ♯ミシ　レドラド",
+        "4段目：ミラシミドシラー"
+      ],
+      tips:[
+        "<b>出だしのミとレ♯。</b>高いミは白鍵、レ♯はそのすぐ左の黒鍵。隣同士を行ったり来たりします。人差し指と中指で交互に弾くと安定します。",
+        "<b>低いド・ミへの跳躍。</b>ラのあと短く休んで、真ん中のド・ミ・ラと上がってきます。休むところで手を左へ移す準備を。",
+        "<b>ソ♯は黒鍵。</b>ソのすぐ右隣の黒鍵。ミ・ソ♯・シと上がって、高いドに着きます。",
+        "<b>3段目は1段目と同じ。</b>前半を覚えれば、後半は最後の終わり方だけ違います。",
+        "<b>速さは後回し。</b>まず場所を間違えずに1音ずつ。慣れてきたらお手本のテンポを上げてみて。",
+        "<b>間違えても大丈夫。</b>判定は止まらず待ってくれます。次に弾く音は光り続けているので、落ち着いて探して。"
+      ],
+      state:{pos:0,completed:false,streak:0,best:0,miss:0,loops:0,bpm:72}
+    },
+    { id:"canon", title:"カノン",
+      meta:'ト長調 ／ 4分の4拍子 ／ <b>右手メロディ</b>',
+      lede:'パッヘルベルのカノンの、有名な旋律です。弾きやすい<b>ト長調</b>に移してあります（原曲はニ長調）。'+
+        '16音すべて2拍ずつで、黒鍵は<b>ファ♯の1つだけ</b>。低いラまで下がっていく、ゆったりした曲です。'+
+        '<b>光っている音が「次に弾く音」</b>です。MIDIキーボードでも、下の鍵盤タップでも判定します。',
+      staffNote:"音符の下がドレミ。白い音符はすべて2拍のばします。五線の左の♯は「ファは半音上げる（黒鍵）」という印です。弾けた音は緑に変わります。",
+      startFeedback:"光っている「シ」から。高いドのすぐ左隣です。2拍ずつ、ゆったり弾いてみて。MIDIキーボードを繋げば実機でも判定します。",
+      firstHint:"最初は高いドの左隣のシから",
+      beatsPerBar:4, timeSig:[4,4], keyFlats:0, keySharps:1,
+      jp:{57:"ラ",59:"シ",60:"ド",62:"レ",64:"ミ",66:"ファ♯",67:"ソ",69:"ラ",71:"シ"},
+      bars:[
+        [[71,2],[69,2]], [[67,2],[66,2]],
+        [[64,2],[62,2]], [[64,2],[66,2]],
+        [[67,2],[66,2]], [[64,2],[62,2]],
+        [[60,2],[59,2]], [[60,2],[57,2]]
+      ],
+      systems:[[0,1,2,3],[4,5,6,7]],
+      systemLabels:[
+        "1段目：シラソファ♯　ミレミファ♯",
+        "2段目：ソファ♯ミレ　ドシドラ"
+      ],
+      tips:[
+        "<b>階段を下りていく旋律。</b>シ・ラ・ソ・ファ♯・ミ・レと、1つずつ下がっていきます。指を順番に置いていくイメージで。",
+        "<b>ファ♯は黒鍵1つだけ。</b>ファの鍵盤のすぐ右隣の黒鍵。何度も出てくるので、場所を覚えると楽になります。",
+        "<b>低いシとラ。</b>最後の方は真ん中のドより左へ。ドのすぐ左隣がシ、その左がラです。",
+        "<b>終わったら最初へ戻れる。</b>カノンは同じ旋律を繰り返す曲なので、最後のラから最初のシへ戻って何周でも弾けます。",
+        "<b>間違えても大丈夫。</b>判定は止まらず待ってくれます。次に弾く音は光り続けているので、落ち着いて探して。"
+      ],
+      state:{pos:0,completed:false,streak:0,best:0,miss:0,loops:0,bpm:80}
     }
   ];
   SONGS.forEach(function(s){
@@ -1197,8 +1331,12 @@
   }
   function jpOf(midi){ return song.jp[midi]||noteLabel(midi); }
   function targetName(midi){
+    if(midi===57) return "低いラ";
+    if(midi===59) return "低いシ";
     if(midi===60) return "真ん中のド";
     if(midi===72) return "高いド";
+    if(midi===74) return "高いレ";
+    if(midi===76) return "高いミ";
     return "「"+jpOf(midi)+"」";
   }
 
@@ -1211,7 +1349,8 @@
   function renderStaff(){
     var html="", noteIdx=0;
     song.systems.forEach(function(bars,sys){
-      var startX=(sys===0&&song.keyFlats)?86+song.keyFlats*16:92;
+      var keySigCount=song.keyFlats||song.keySharps||0;
+      var startX=(sys===0&&keySigCount)?86+keySigCount*16:92;
       var weights=bars.map(function(bi){
         return song.barBeats[bi]>=song.beatsPerBar?1:0.68;
       });
@@ -1234,8 +1373,14 @@
           s+='<text class="keyflat" x="'+(56+fi*16)+'" y="'+(stepY(flatSteps[fi])+9)+
              '" text-anchor="middle">♭</text>';
       }
+      if(sys===0&&song.keySharps){
+        var sharpSteps=[38,35,39,36,33,37]; /* F♯ C♯ G♯ D♯ A♯ E♯ */
+        for(var si=0;si<song.keySharps;si++)
+          s+='<text class="keysharp" x="'+(56+si*16)+'" y="'+(stepY(sharpSteps[si])+13)+
+             '" text-anchor="middle">♯</text>';
+      }
       if(sys===0){
-        var tx=song.keyFlats?66+song.keyFlats*16:72;
+        var tx=keySigCount?66+keySigCount*16:72;
         s+='<text class="timesig" x="'+tx+'" y="88">'+song.timeSig[0]+'</text>'+
            '<text class="timesig" x="'+tx+'" y="120">'+song.timeSig[1]+'</text>';
       }
@@ -1265,6 +1410,9 @@
             s+='<line class="ledger" x1="'+(x-19)+'" x2="'+(x+19)+'" y1="'+stepY(ls)+'" y2="'+stepY(ls)+'"/>';
           for(ls=40;ls<=step;ls+=2)
             s+='<line class="ledger" x1="'+(x-19)+'" x2="'+(x+19)+'" y1="'+stepY(ls)+'" y2="'+stepY(ls)+'"/>';
+          if(song.accidentals&&song.accidentals[midi])
+            s+='<text class="accidental" x="'+(x-24)+'" y="'+(y+11)+
+               '" text-anchor="middle">♯</text>';
           if(beats<4)
             s+='<line class="stem" x1="'+(x+(dir>0?10:-10))+'" x2="'+(x+(dir>0?10:-10))+
                '" y1="'+y+'" y2="'+(y-dir*46)+'"/>';
@@ -1274,18 +1422,27 @@
             s+='<circle class="dot" cx="'+(x+17)+'" cy="'+(step%2===0?y-8:y)+'" r="3.2"/>';
           var label=jpOf(midi);
           s+='<text class="note-label" data-label="'+noteIdx+'" x="'+x+'" y="180"'+
-             (label.length>1?' textLength="29" lengthAdjust="spacingAndGlyphs"':'')+
+             (label.length>=3?' font-size="20" textLength="38" lengthAdjust="spacingAndGlyphs"':
+              label.length>1?' textLength="29" lengthAdjust="spacingAndGlyphs"':'')+
              '>'+label+'</text>';
           noteIdx++;
         });
-        /* beam consecutive short notes (dotted eighth + sixteenth) */
+        /* beam consecutive short notes (dotted eighth + sixteenth);
+           a lone short note (or every short note in a noBeam song) gets a flag */
+        function flagPath(p){
+          var sx=p.stemX, sy=p.stemEndY, d=p.dir;
+          return '<path class="beam" d="M'+sx+' '+sy+
+            ' C'+(sx+16)+' '+(sy+d*6)+' '+(sx+15)+' '+(sy+d*20)+' '+(sx+2)+' '+(sy+d*26)+
+            ' C'+(sx+8)+' '+(sy+d*18)+' '+(sx+6)+' '+(sy+d*10)+' '+sx+' '+(sy+d*8)+' Z"/>';
+        }
         for(var i=0;i<placed.length;i++){
           if(placed[i].beats>=1) continue;
+          if(song.noBeam){ s+=flagPath(placed[i]); continue; }
           var group=[placed[i]], groupBeats=placed[i].beats;
           while(i+1<placed.length&&placed[i+1].beats<1&&groupBeats<1){
             i++; group.push(placed[i]); groupBeats+=placed[i].beats;
           }
-          if(group.length<2) continue;
+          if(group.length<2){ s+=flagPath(group[0]); continue; }
           var first=group[0], last=group[group.length-1];
           var beamY=first.dir>0?first.stemEndY:last.stemEndY-7;
           s+='<rect class="beam" x="'+Math.min(first.stemX,last.stemX)+'" y="'+beamY+
@@ -1314,17 +1471,30 @@
   }
 
   function buildMelodyPiano(){
-    var whites=[60,62,64,65,67,69,71,72];
-    var jp={60:"ド",62:"レ",64:"ミ",65:"ファ",67:"ソ",69:"ラ",71:"シ",72:"ド"};
-    var en={60:"C",62:"D",64:"E",65:"F",67:"G",69:"A",71:"B",72:"C"};
-    var html=whites.map(function(m){
-      return '<button type="button" class="wk" data-midi="'+m+'" aria-label="'+jp[m]+'">'+
-        '<span>'+jp[m]+'</span><small>'+en[m]+'</small></button>';
-    }).join("");
-    [[0,61],[1,63],[3,66],[4,68],[5,70]].forEach(function(b){
-      html+='<button type="button" class="bk" data-midi="'+b[1]+'" style="left:'+
-        ((b[0]+1)/8*100)+'%" aria-label="黒鍵"></button>';
+    /* base range is middle C to the C above; widen it when the song
+       reaches below or above that (カノンの低いラ、エリーゼの高いミなど) */
+    var isWhite=function(m){ return [0,2,4,5,7,9,11].indexOf(m%12)>=0; };
+    var low=60, high=72;
+    NOTES.forEach(function(n){
+      if(n.midi<low) low=n.midi;
+      if(n.midi>high) high=n.midi;
     });
+    while(!isWhite(low)) low--;
+    while(!isWhite(high)) high++;
+    var whites=[], m;
+    for(m=low;m<=high;m++) if(isWhite(m)) whites.push(m);
+    melodyPianoEl.style.maxWidth=(whites.length*80)+"px";
+    var html=whites.map(function(m){
+      return '<button type="button" class="wk" data-midi="'+m+'" aria-label="'+noteLabel(m)+'">'+
+        '<span>'+NOTE_JP[m%12]+'</span><small>'+NOTE_EN[m%12]+(Math.floor(m/12)-1)+'</small></button>';
+    }).join("");
+    var whitesBefore=0;
+    for(m=low;m<=high;m++){
+      if(isWhite(m)){ whitesBefore++; continue; }
+      html+='<button type="button" class="bk" data-midi="'+m+'" style="left:'+
+        (whitesBefore/whites.length*100)+'%;width:'+(58/whites.length)+
+        '%" aria-label="'+noteLabel(m)+'"></button>';
+    }
     melodyPianoEl.innerHTML=html;
     melodyPianoEl.querySelectorAll("button").forEach(function(k){
       k.addEventListener("pointerdown",function(){
@@ -1555,6 +1725,7 @@
     for(var i=0;i<song.beatsPerBar;i++) dots+="<i></i>";
     beatDotsEl.innerHTML=dots;
     flashIdx=-1; playingIdx=-1;
+    buildMelodyPiano();
     renderStaff();
     setSongBpm(songBpm);
     if(feedback) setFeedback(feedback);
@@ -1593,7 +1764,6 @@
   document.getElementById("modeFlowBtn").onclick=function(){ setMode("flow"); };
   document.getElementById("modeSongBtn").onclick=function(){ setMode("song"); };
 
-  buildMelodyPiano();
   loadSongState();
   applySong(song.startFeedback);
 
