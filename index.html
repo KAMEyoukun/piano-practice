@@ -360,6 +360,7 @@
       <button type="button" class="play-btn" id="songPlayBtn">▶ お手本を聴く</button>
       <button type="button" id="songClickBtn" aria-pressed="true">クリック：オン</button>
       <button type="button" id="songHintBtn" aria-pressed="true">鍵盤ヒント：オン</button>
+      <button type="button" id="songScrollBtn" aria-pressed="true">自動スクロール：オン</button>
       <div class="tempo">
         <button type="button" id="songBpmDown" aria-label="テンポを下げる">−</button>
         <span><span class="val" id="songBpmVal">80</span> BPM</span>
@@ -1312,6 +1313,7 @@
   var song=SONGS[0], NOTES=song.notes, TOTAL_BEATS=song.totalBeats;
   var appMode="flow";
   var songBpm=80, clickOn=true, hintOn=true;
+  var autoScroll=true, lastSystem=-1, suppressAutoScroll=false, lastJudgeSource=null;
   var pos=0, completed=false, streakCount=0, bestStreak=0, missCount=0, loopCount=0;
   var playing=false, playingIdx=-1, flashIdx=-1, flashTimer=null;
   var schedId=null, rafId=null, uiQueue=[];
@@ -1370,7 +1372,7 @@
         return acc.concat(song.bars[bi].filter(function(p){ return p[0]; })
           .map(function(p){ return jpOf(p[0]); }));
       },[]).join("・");
-      var s='<svg class="staff" viewBox="0 0 720 205" role="img" aria-label="ト音記号の五線譜。'+
+      var s='<svg class="staff" data-system="'+sys+'" viewBox="0 0 720 205" role="img" aria-label="ト音記号の五線譜。'+
         song.systemLabels[sys]+'。'+seq+'">';
       s+='<text class="phrase-label" x="'+startX+'" y="32">'+song.systemLabels[sys]+'</text>';
       [56,72,88,104,120].forEach(function(y){
@@ -1512,9 +1514,51 @@
         tone(noteFreq(m),0,1.2,0.22);
         k.classList.add("playing");
         setTimeout(function(){ k.classList.remove("playing"); },350);
-        judgeNote(m);
+        judgeNote(m,"tap");
       });
     });
+  }
+
+  /* 段（システム）ごとの自動スクロール。
+     今弾いている音（お手本再生中は再生中の音）が次の段へ移ったら、
+     その段が画面の上寄りに来るようページをスクロールする。
+     画面の鍵盤をタップして弾いているときに五線譜が画面外にある場合は、
+     鍵盤が逃げてしまわないよう引っ張らない（MIDIとお手本再生は常に追従）。
+     force のときだけ、その確認を飛ばす。 */
+  function systemOfNote(idx){
+    if(idx<0) idx=0;
+    if(idx>=NOTES.length) idx=NOTES.length-1;
+    var bar=NOTES[idx].bar;
+    for(var i=0;i<song.systems.length;i++)
+      if(song.systems[i].indexOf(bar)>=0) return i;
+    return 0;
+  }
+  function currentSystem(){
+    var idx=(playing&&playingIdx>=0)?playingIdx:(completed?NOTES.length-1:pos);
+    return systemOfNote(idx);
+  }
+  function scrollToSystem(sys){
+    var el=staffWrap.querySelector('[data-system="'+sys+'"]');
+    if(!el) return;
+    var rect=el.getBoundingClientRect();
+    var offset=Math.min(96,Math.max(16,window.innerHeight*0.12));
+    var target=Math.max(0,window.scrollY+rect.top-offset);
+    if(Math.abs(target-window.scrollY)<4) return;
+    var reduce=window.matchMedia&&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({top:target,behavior:reduce?"auto":"smooth"});
+  }
+  function maybeAutoScroll(force){
+    var sys=currentSystem();
+    var changed=(sys!==lastSystem);
+    lastSystem=sys;
+    if(!force&&!changed) return;
+    if(appMode!=="song"||!autoScroll||suppressAutoScroll) return;
+    if(!force&&!playing&&lastJudgeSource!=="midi"){
+      var r=staffWrap.getBoundingClientRect();
+      if(r.bottom<=0||r.top>=window.innerHeight) return;
+    }
+    scrollToSystem(sys);
   }
 
   function refreshMelody(){
@@ -1562,10 +1606,12 @@
       k.classList.toggle("target", hintOn&&!completed&&!playing&&m===NOTES[pos].midi);
     });
     saveSongState();
+    maybeAutoScroll(false);
   }
 
-  function judgeNote(midi){
+  function judgeNote(midi,source){
     if(appMode!=="song"||playing) return;
+    lastJudgeSource=source||null;
     if(completed){ completed=false; pos=0; }
     var target=NOTES[pos];
     if(midi===target.midi){
@@ -1595,7 +1641,7 @@
     }
     refreshMelody();
   }
-  function onMelodyNoteOn(m){ judgeNote(m); }
+  function onMelodyNoteOn(m){ judgeNote(m,"midi"); }
 
   /* model playback (event scheduler, tempo can change mid-play) */
   function buildPlayEvents(){
@@ -1678,7 +1724,11 @@
     beatDotsEl.querySelectorAll("i").forEach(function(d){ d.classList.remove("on"); });
     if(finished)
       setFeedback("お手本おわり。今度は自分の番。光っている音から、自分のペースで弾いてみて。","good");
+    /* 手で止めたときは、その段を見たままにしておく。
+       最後まで聴き終わったときだけ、自分の番の音の段へ戻る。 */
+    if(!finished) suppressAutoScroll=true;
     refreshMelody();
+    suppressAutoScroll=false;
   }
 
   function setSongBpm(v){
@@ -1704,10 +1754,17 @@
     this.textContent="鍵盤ヒント："+(hintOn?"オン":"オフ");
     refreshMelody();
   };
+  document.getElementById("songScrollBtn").onclick=function(){
+    autoScroll=!autoScroll;
+    this.setAttribute("aria-pressed",autoScroll?"true":"false");
+    this.textContent="自動スクロール："+(autoScroll?"オン":"オフ");
+    if(autoScroll) maybeAutoScroll(true);
+  };
   document.getElementById("songRestartBtn").onclick=function(){
     pos=0; completed=false; streakCount=0; flashIdx=-1;
     setFeedback("最初に戻りました。光っている「"+jpOf(NOTES[0].midi)+"」からどうぞ。");
     refreshMelody();
+    maybeAutoScroll(true);
   };
   document.getElementById("songBackBtn").onclick=function(){
     if(completed) completed=false;
@@ -1719,6 +1776,7 @@
     pos=0; completed=false; streakCount=0; bestStreak=0; missCount=0; loopCount=0;
     setFeedback("記録をリセットしました。光っている「"+jpOf(NOTES[0].midi)+"」からどうぞ。");
     refreshMelody();
+    maybeAutoScroll(true);
   };
 
   function applySong(feedback){
@@ -1739,19 +1797,23 @@
     renderStaff();
     setSongBpm(songBpm);
     if(feedback) setFeedback(feedback);
+    lastSystem=currentSystem(); /* 曲を開いただけではスクロールしない */
     refreshMelody();
   }
   function selectSong(id){
     var found=null;
     SONGS.forEach(function(s){ if(s.id===id) found=s; });
     if(!found||found===song) return;
+    suppressAutoScroll=true;
     stopPlayback(false);
+    suppressAutoScroll=false;
     saveSongState();
     song=found; NOTES=song.notes; TOTAL_BEATS=song.totalBeats;
     loadSongState();
     applySong(pos>0&&!completed
       ? "「"+song.title+"」の続きから。次は「"+jpOf(NOTES[pos].midi)+"」です。"
       : song.startFeedback);
+    if(pos>0&&!completed) maybeAutoScroll(true); /* 続きの段へ */
   }
   document.querySelectorAll("[data-song-id]").forEach(function(b){
     b.onclick=function(){ selectSong(b.getAttribute("data-song-id")); };
@@ -1768,7 +1830,8 @@
     if(mode!=="song"){ stopPlayback(false); stopMetro(); }
     else{
       refreshMelody();
-      document.getElementById("songMode").scrollIntoView({behavior:"smooth",block:"start"});
+      if(pos>0&&!completed) maybeAutoScroll(true); /* 続きの段へ */
+      else document.getElementById("songMode").scrollIntoView({behavior:"smooth",block:"start"});
     }
   }
   document.getElementById("modeFlowBtn").onclick=function(){ setMode("flow"); };
