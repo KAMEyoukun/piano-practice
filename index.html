@@ -972,14 +972,42 @@
       }catch(e){}
     }
   }
-  midiSoundBtn.onclick=function(){
-    midiSound=!midiSound;
+  /* ページの音のオン/オフは、リロードしても前回のままになるよう保存する。
+     localStorageを主に、使えない環境ではクッキーにフォールバックする。 */
+  var SOUND_KEY="pianolian-xi:page-sound";
+  function loadSoundPref(){
+    try{
+      var v=window.localStorage.getItem(SOUND_KEY);
+      if(v==="on") return true;
+      if(v==="off") return false;
+    }catch(e){}
+    var m=document.cookie.match(/(?:^|;\s*)pianolian-xi-page-sound=(on|off)(?:;|$)/);
+    return !!(m&&m[1]==="on");
+  }
+  function saveSoundPref(){
+    var v=midiSound?"on":"off";
+    try{ window.localStorage.setItem(SOUND_KEY,v); }catch(e){}
+    try{
+      document.cookie="pianolian-xi-page-sound="+v+
+        "; max-age="+(60*60*24*365)+"; path=/; SameSite=Lax";
+    }catch(e){}
+  }
+  function applySoundPref(){
     midiSoundBtn.setAttribute("aria-pressed",midiSound?"true":"false");
     midiSoundBtn.textContent="ページの音："+(midiSound?"オン":"オフ");
     if(!midiSound) Object.keys(midiVoices).forEach(function(m){ voiceOff(m,true); });
+  }
+  midiSound=loadSoundPref();
+  applySoundPref();
+  midiSoundBtn.onclick=function(){
+    midiSound=!midiSound;
+    applySoundPref();
+    saveSoundPref();
+    if(midiSound) audio(); /* クリックの勢いで音声を解錠しておく */
   };
   document.addEventListener("pointerdown",function(){
-    if(ctx&&ctx.state==="suspended") ctx.resume();
+    /* 前回オンのまま開いた場合も、最初のタップで音声を解錠する */
+    if(midiSound||ctx) audio();
   });
 
   /* ---------- song mode: right-hand melodies ---------- */
