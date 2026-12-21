@@ -193,6 +193,10 @@
   /* song mode: きらきら星 */
   .song{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:20px;
     box-shadow:var(--shadow);padding:clamp(18px,4vw,30px)}
+  .song-picker{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .song-picker button{flex:1 1 200px;padding:.8rem 1rem;font-size:1.02rem;border-radius:16px;text-align:left}
+  .song-picker button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .song-picker .sub{display:block;font-size:.82rem;font-weight:700;opacity:.75;margin-top:2px}
   .song-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline}
   .song-head h2{font-family:"Shippori Mincho B1",serif;font-size:clamp(1.6rem,5vw,2.2rem);margin:0;letter-spacing:.05em}
   .song-head .meta{color:var(--sub);font-weight:700}
@@ -222,6 +226,9 @@
   .staff .note.next.half,.staff .note.playing.half{fill:var(--accent-soft);stroke:var(--accent)}
   .staff .note.wrong{fill:var(--panel);stroke:var(--accent);stroke-width:4}
   .staff .stem{stroke:var(--ink);stroke-width:2.2}
+  .staff .beam{fill:var(--ink)}
+  .staff .dot{fill:var(--ink)}
+  .staff .keyflat{font-size:46px;font-weight:700}
   .staff text{fill:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;
     paint-order:stroke;stroke:var(--panel2);stroke-width:3px;stroke-linejoin:round}
   .staff .phrase-label{font-size:19px;font-weight:900;fill:var(--sub)}
@@ -264,6 +271,7 @@
   .song-feedback.warn{background:var(--accent-soft);border-color:var(--accent)}
   .melody-piano{height:150px;max-width:640px}
   .melody-piano .wk.target{background:var(--accent-soft);box-shadow:inset 0 -8px 0 var(--accent);color:var(--accent)}
+  .melody-piano .bk.target{background:var(--accent);box-shadow:inset 0 -8px 0 var(--ink)}
   .melody-piano .wk small{color:var(--sub);font-weight:700;font-size:.78rem}
   .song-tips{margin:10px 0 0;padding-left:1.3em;color:var(--sub)}
   .song-tips li{margin:4px 0}
@@ -285,7 +293,7 @@
 
   <div class="mode-tabs" role="group" aria-label="モードの切り替え">
     <button type="button" id="modeFlowBtn" aria-pressed="true">いつもの練習フロー<span class="sub">姿勢から振り返りまで、8ステップ</span></button>
-    <button type="button" id="modeSongBtn" aria-pressed="false">曲練習：きらきら星<span class="sub">右手メロディ・ドレミ付き五線譜</span></button>
+    <button type="button" id="modeSongBtn" aria-pressed="false">曲練習<span class="sub">きらきら星・ハッピーバースデー</span></button>
   </div>
 
 
@@ -297,7 +305,7 @@
       <button type="button" id="midiSoundBtn" aria-pressed="false">ページの音：オフ</button>
       <button type="button" id="midiBtn">接続する</button>
     </div>
-    <p class="midi-msg" id="midiMsg">キーボードをUSBで繋いで「接続する」を押すと、弾いた音がここに表示されます。スケール・和音のステップでは弾いた鍵盤と和音が光り、きらきら星では弾いた音が合っているか判定します。</p>
+    <p class="midi-msg" id="midiMsg">キーボードをUSBで繋いで「接続する」を押すと、弾いた音がここに表示されます。スケール・和音のステップでは弾いた鍵盤と和音が光り、曲練習では弾いた音が合っているか判定します。</p>
     <p class="midi-diag" id="midiDiag"></p>
     <div class="midi-readout">
       <div class="midi-last" id="midiLast">—</div>
@@ -324,19 +332,20 @@
   </div>
   </div>
 
-  <section class="song hidden" id="songMode" aria-label="曲練習 きらきら星">
-    <div class="song-head">
-      <h2>きらきら星</h2>
-      <span class="meta">ハ長調 ／ 4分の4拍子 ／ <b>右手メロディ</b></span>
+  <section class="song hidden" id="songMode" aria-label="曲練習">
+    <div class="song-picker" role="group" aria-label="曲の選択">
+      <button type="button" data-song-id="twinkle" aria-pressed="true">きらきら星<span class="sub">42音 ／ 4分の4拍子 ／ 黒鍵なし</span></button>
+      <button type="button" data-song-id="birthday" aria-pressed="false">ハッピーバースデー<span class="sub">25音 ／ 4分の3拍子 ／ シ♭だけ黒鍵</span></button>
     </div>
-    <p class="song-lede">使う音は <b>ド・レ・ミ・ファ・ソ・ラ</b> の6つだけ。
-    五線譜の音符の下にドレミが書いてあるので、読めなくても大丈夫。
-    <b>光っている音が「次に弾く音」</b>です。MIDIキーボードでも、下の鍵盤タップでも判定します。</p>
+    <div class="song-head">
+      <h2 id="songTitle">きらきら星</h2>
+      <span class="meta" id="songMeta">ハ長調 ／ 4分の4拍子 ／ <b>右手メロディ</b></span>
+    </div>
+    <p class="song-lede" id="songLede"></p>
 
     <h3>五線譜（ト音記号）</h3>
     <div class="staff-wrap" id="staffWrap"></div>
-    <p class="staff-note">音符の下がドレミ。黒い音符は1拍、白い音符（ソー・ドーなど）は2拍のばします。
-    弾けた音は緑に変わります。</p>
+    <p class="staff-note" id="staffNote"></p>
 
     <div class="song-controls">
       <button type="button" class="play-btn" id="songPlayBtn">▶ お手本を聴く</button>
@@ -373,16 +382,10 @@
 
     <h3>鍵盤で弾いてみる</h3>
     <div class="piano melody-piano" id="melodyPiano"></div>
-    <p class="staff-note">タップでも判定します。赤く光っている鍵盤が次の音（ヒントをオフにすると消えます）。</p>
+    <p class="staff-note">タップでも判定します。赤く光っている鍵盤（黒鍵のこともあります）が次の音（ヒントをオフにすると消えます）。</p>
 
     <h3>コツ</h3>
-    <ul class="song-tips">
-      <li><b>真ん中のドの見つけ方。</b>黒鍵が「2つ・3つ」の並びで、2つ組の左隣がド。鍵盤の真ん中あたりにあるドが、最初の音です。</li>
-      <li><b>同じ音が2回ずつ。</b>ドド・ソソ・ララと、ほとんどの音は2回続けて弾きます。形を覚えると楽になります。</li>
-      <li><b>ソーとドーは2拍。</b>白い音符のところだけ、少し長くのばして息を整える。</li>
-      <li><b>右手の置き方。</b>親指をドに置くと、ソまで5本の指で届きます。ラだけ小指を少し右へずらして。</li>
-      <li><b>間違えても大丈夫。</b>判定は止まらず待ってくれます。次に弾く音は光り続けているので、落ち着いて探して。</li>
-    </ul>
+    <ul class="song-tips" id="songTips"></ul>
   </section>
 
 </div>
@@ -970,33 +973,100 @@
     if(ctx&&ctx.state==="suspended") ctx.resume();
   });
 
-  /* ---------- song mode: きらきら星 (right-hand melody) ---------- */
-  var MELODY_BARS=[
-    [60,60,67,67],[69,69,67],[65,65,64,64],[62,62,60],
-    [67,67,65,65],[64,64,62],[67,67,65,65],[64,64,62],
-    [60,60,67,67],[69,69,67],[65,65,64,64],[62,62,60]
+  /* ---------- song mode: right-hand melodies ---------- */
+  var SONGS=[
+    { id:"twinkle", title:"きらきら星",
+      meta:'ハ長調 ／ 4分の4拍子 ／ <b>右手メロディ</b>',
+      lede:'使う音は <b>ド・レ・ミ・ファ・ソ・ラ</b> の6つだけ。'+
+        '五線譜の音符の下にドレミが書いてあるので、読めなくても大丈夫。'+
+        '<b>光っている音が「次に弾く音」</b>です。MIDIキーボードでも、下の鍵盤タップでも判定します。',
+      staffNote:"音符の下がドレミ。黒い音符は1拍、白い音符（ソー・ドーなど）は2拍のばします。弾けた音は緑に変わります。",
+      startFeedback:"光っている「ド」から弾いてみて。速さは自由、自分のペースで1音ずつ。MIDIキーボードを繋げば実機でも判定します。",
+      firstHint:"最初は真ん中のドから",
+      beatsPerBar:4, timeSig:[4,4], keyFlats:0,
+      jp:{60:"ド",62:"レ",64:"ミ",65:"ファ",67:"ソ",69:"ラ"},
+      bars:[
+        [[60,1],[60,1],[67,1],[67,1]], [[69,1],[69,1],[67,2]],
+        [[65,1],[65,1],[64,1],[64,1]], [[62,1],[62,1],[60,2]],
+        [[67,1],[67,1],[65,1],[65,1]], [[64,1],[64,1],[62,2]],
+        [[67,1],[67,1],[65,1],[65,1]], [[64,1],[64,1],[62,2]],
+        [[60,1],[60,1],[67,1],[67,1]], [[69,1],[69,1],[67,2]],
+        [[65,1],[65,1],[64,1],[64,1]], [[62,1],[62,1],[60,2]]
+      ],
+      systems:[[0,1,2,3],[4,5,6,7],[8,9,10,11]],
+      systemLabels:[
+        "1段目：ドドソソ　ララソー　ファファミミ　レレドー",
+        "2段目：ソソファファ　ミミレー　ソソファファ　ミミレー",
+        "3段目：ドドソソ　ララソー　ファファミミ　レレドー"
+      ],
+      tips:[
+        "<b>真ん中のドの見つけ方。</b>黒鍵が「2つ・3つ」の並びで、2つ組の左隣がド。鍵盤の真ん中あたりにあるドが、最初の音です。",
+        "<b>同じ音が2回ずつ。</b>ドド・ソソ・ララと、ほとんどの音は2回続けて弾きます。形を覚えると楽になります。",
+        "<b>ソーとドーは2拍。</b>白い音符のところだけ、少し長くのばして息を整える。",
+        "<b>右手の置き方。</b>親指をドに置くと、ソまで5本の指で届きます。ラだけ小指を少し右へずらして。",
+        "<b>間違えても大丈夫。</b>判定は止まらず待ってくれます。次に弾く音は光り続けているので、落ち着いて探して。"
+      ],
+      state:{pos:0,completed:false,streak:0,best:0,miss:0,loops:0,bpm:80}
+    },
+    { id:"birthday", title:"ハッピーバースデー",
+      meta:'ヘ長調 ／ 4分の3拍子 ／ <b>右手メロディ</b>',
+      lede:'使う音は <b>ド・レ・ミ・ファ・ソ・ラ・シ♭・高いド</b>。黒鍵は<b>シ♭の1つだけ</b>（シのすぐ左隣）。'+
+        '五線譜の音符の下にドレミが書いてあるので、読めなくても大丈夫。'+
+        '<b>光っている音が「次に弾く音」</b>です。MIDIキーボードでも、下の鍵盤タップでも判定します。',
+      staffNote:"音符の下がドレミ。白い音符は2〜3拍のばし、線でつながった2音（ド・ド／シ♭・シ♭）は「タン・タ」と短く弾きます。五線の左の♭は「シは半音下げる（黒鍵）」という印です。弾けた音は緑に変わります。",
+      startFeedback:"光っている「ド」から。最初は短く2回、「タン・タ」で入ります。速さは自由、自分のペースで1音ずつ。MIDIキーボードを繋げば実機でも判定します。",
+      firstHint:"最初は真ん中のドから、短く2回",
+      beatsPerBar:3, timeSig:[3,4], keyFlats:1,
+      jp:{60:"ド",62:"レ",64:"ミ",65:"ファ",67:"ソ",69:"ラ",70:"シ♭",72:"ド"},
+      bars:[
+        [[60,0.75],[60,0.25]],
+        [[62,1],[60,1],[65,1]],
+        [[64,2],[60,0.75],[60,0.25]],
+        [[62,1],[60,1],[67,1]],
+        [[65,2],[60,0.75],[60,0.25]],
+        [[72,1],[69,1],[65,1]],
+        [[64,1],[62,1],[70,0.75],[70,0.25]],
+        [[69,1],[65,1],[67,1]],
+        [[65,3]]
+      ],
+      systems:[[0,1,2,3,4],[5,6,7,8]],
+      systemLabels:[
+        "1段目：ハッピーバースデー トゥーユー ×2",
+        "2段目：ハッピーバースデー ディア○○〜トゥーユー"
+      ],
+      tips:[
+        "<b>出だしは短く2回。</b>ド・ドと「タン・タ」のリズムで入って、レが1拍目。お手本を聴いて真似するのが早いです。",
+        "<b>シ♭は黒鍵1つだけ。</b>シの鍵盤のすぐ左隣の黒鍵。2段目の「ディア ○○」のあと、短く2回出てきます。",
+        "<b>高いドに跳ぶところ。</b>2段目の最初、ドから高いドへ大きく跳びます。下の鍵盤では右端のドです。",
+        "<b>ミーとファーは2拍、最後のファーは3拍。</b>白い音符のところで息を整えて。",
+        "<b>間違えても大丈夫。</b>判定は止まらず待ってくれます。次に弾く音は光り続けているので、落ち着いて探して。"
+      ],
+      state:{pos:0,completed:false,streak:0,best:0,miss:0,loops:0,bpm:90}
+    }
   ];
-  var MELODY_PHRASES=[
-    "1段目：ドドソソ　ララソー　ファファミミ　レレドー",
-    "2段目：ソソファファ　ミミレー　ソソファファ　ミミレー",
-    "3段目：ドドソソ　ララソー　ファファミミ　レレドー"
-  ];
-  var MELODY_JP={60:"ド",62:"レ",64:"ミ",65:"ファ",67:"ソ",69:"ラ"};
-  var NOTES=[], TOTAL_BEATS=0;
-  MELODY_BARS.forEach(function(bar,bi){
-    var beatInBar=0;
-    bar.forEach(function(midi){
-      var beats=(bar.length===3&&beatInBar===2)?2:1;
-      NOTES.push({midi:midi,bar:bi,beatInBar:beatInBar,beats:beats,startBeat:TOTAL_BEATS});
-      beatInBar+=beats; TOTAL_BEATS+=beats;
+  SONGS.forEach(function(s){
+    s.notes=[]; s.barStarts=[]; s.barBeats=[];
+    var total=0;
+    s.bars.forEach(function(bar,bi){
+      s.barStarts.push(total);
+      var beatInBar=0;
+      bar.forEach(function(pair){
+        s.notes.push({midi:pair[0],bar:bi,beatInBar:beatInBar,beats:pair[1],startBeat:total});
+        beatInBar+=pair[1]; total+=pair[1];
+      });
+      s.barBeats.push(beatInBar);
     });
+    s.totalBeats=total;
+    s.pickup=(s.barBeats[0]<s.beatsPerBar)?1:0;
   });
 
+  var song=SONGS[0], NOTES=song.notes, TOTAL_BEATS=song.totalBeats;
   var appMode="flow";
   var songBpm=80, clickOn=true, hintOn=true;
   var pos=0, completed=false, streakCount=0, bestStreak=0, missCount=0, loopCount=0;
   var playing=false, playingIdx=-1, flashIdx=-1, flashTimer=null;
-  var schedId=null, rafId=null, nextBeat=0, nextBeatTime=0, uiQueue=[];
+  var schedId=null, rafId=null, uiQueue=[];
+  var playEvents=[], nextEventIdx=0, nextEventTime=0;
 
   var staffWrap=document.getElementById("staffWrap"),
       songPlayBtn=document.getElementById("songPlayBtn"),
@@ -1009,55 +1079,117 @@
     songFeedbackEl.textContent=text;
     songFeedbackEl.className="song-feedback"+(kind?" "+kind:"");
   }
-
-  /* staff notation (treble clef, 3 systems x 4 bars) */
-  function trebleY(midi){
-    var letterIdx={0:0,2:1,4:2,5:3,7:4,9:5,11:6}[midi%12];
-    var octave=Math.floor(midi/12)-1;
-    var step=octave*7+letterIdx; /* E4 = 30 = bottom line */
-    return 120-(step-30)*8;
+  function saveSongState(){
+    song.state={pos:pos,completed:completed,streak:streakCount,best:bestStreak,
+      miss:missCount,loops:loopCount,bpm:songBpm};
   }
+  function loadSongState(){
+    var s=song.state;
+    pos=s.pos; completed=s.completed; streakCount=s.streak; bestStreak=s.best;
+    missCount=s.miss; loopCount=s.loops; songBpm=s.bpm;
+  }
+  function jpOf(midi){ return song.jp[midi]||noteLabel(midi); }
+  function targetName(midi){
+    if(midi===60) return "真ん中のド";
+    if(midi===72) return "高いド";
+    return "「"+jpOf(midi)+"」";
+  }
+
+  /* staff notation (treble clef) */
+  function trebleStep(midi){
+    var letterIdx={0:0,1:0,2:1,3:1,4:2,5:3,6:3,7:4,8:4,9:5,10:6,11:6}[midi%12];
+    return (Math.floor(midi/12)-1)*7+letterIdx; /* E4 = 30 = bottom line */
+  }
+  function stepY(step){ return 120-(step-30)*8; }
   function renderStaff(){
     var html="", noteIdx=0;
-    for(var sys=0;sys<3;sys++){
-      var s='<svg class="staff" viewBox="0 0 720 205" role="img" aria-label="ト音記号の五線譜。'+MELODY_PHRASES[sys]+'">';
-      s+='<text class="phrase-label" x="92" y="32">'+MELODY_PHRASES[sys]+'</text>';
+    song.systems.forEach(function(bars,sys){
+      var startX=(sys===0&&song.keyFlats)?112:92;
+      var weights=bars.map(function(bi){
+        return song.barBeats[bi]>=song.beatsPerBar?1:0.68;
+      });
+      var weightSum=weights.reduce(function(a,b){ return a+b; },0);
+      var unit=(712-startX)/weightSum;
+      var seq=bars.reduce(function(acc,bi){
+        return acc.concat(song.bars[bi].map(function(p){ return jpOf(p[0]); }));
+      },[]).join("・");
+      var s='<svg class="staff" viewBox="0 0 720 205" role="img" aria-label="ト音記号の五線譜。'+
+        song.systemLabels[sys]+'。'+seq+'">';
+      s+='<text class="phrase-label" x="'+startX+'" y="32">'+song.systemLabels[sys]+'</text>';
       [56,72,88,104,120].forEach(function(y){
         s+='<line class="line" x1="8" x2="712" y1="'+y+'" y2="'+y+'"/>';
       });
       s+='<text class="clef" x="2" y="132">𝄞</text>';
+      if(song.keyFlats)
+        s+='<text class="keyflat" x="58" y="97" text-anchor="middle">♭</text>';
       if(sys===0){
-        s+='<text class="timesig" x="72" y="88">4</text>'+
-           '<text class="timesig" x="72" y="120">4</text>';
+        var tx=song.keyFlats?88:72;
+        s+='<text class="timesig" x="'+tx+'" y="88">'+song.timeSig[0]+'</text>'+
+           '<text class="timesig" x="'+tx+'" y="120">'+song.timeSig[1]+'</text>';
       }
-      for(var bi=0;bi<4;bi++){
-        var bar=sys*4+bi, barX=92+bi*155;
+      var barX=startX;
+      bars.forEach(function(bi,barPos){
+        var barW=weights[barPos]*unit;
         s+='<line class="barline" x1="'+barX+'" x2="'+barX+'" y1="56" y2="120"/>';
-        MELODY_BARS[bar].forEach(function(midi){
-          var note=NOTES[noteIdx];
-          var x=barX+30+note.beatInBar*32, y=trebleY(midi);
+        var barNotes=song.bars[bi];
+        var ws=barNotes.map(function(p){ return 0.6+0.4*p[1]; });
+        var wSum=ws.reduce(function(a,b){ return a+b; },0);
+        var cum=0, placed=[];
+        barNotes.forEach(function(pair,ni){
+          var midi=pair[0], beats=pair[1], step=trebleStep(midi), y=stepY(step);
+          var x=barX+16+((cum+ws[ni]/2)/wSum)*(barW-32);
+          cum+=ws[ni];
+          var dir=step>=34?-1:1; /* stem down from the middle line up */
+          placed.push({idx:noteIdx,x:x,y:y,dir:dir,beats:beats,
+            stemX:x+(dir>0?10:-10),stemEndY:y-dir*46});
           s+='<circle class="halo" data-halo="'+noteIdx+'" cx="'+x+'" cy="'+y+'" r="21"/>';
-          if(midi===60)
-            s+='<line class="ledger" x1="'+(x-19)+'" x2="'+(x+19)+'" y1="'+y+'" y2="'+y+'"/>';
-          s+='<line class="stem" x1="'+(x+10)+'" x2="'+(x+10)+'" y1="'+y+'" y2="'+(y-46)+'"/>';
-          s+='<ellipse class="note'+(note.beats===2?" half":"")+'" data-note="'+noteIdx+
+          var ls;
+          for(ls=28;ls>=step;ls-=2)
+            s+='<line class="ledger" x1="'+(x-19)+'" x2="'+(x+19)+'" y1="'+stepY(ls)+'" y2="'+stepY(ls)+'"/>';
+          for(ls=40;ls<=step;ls+=2)
+            s+='<line class="ledger" x1="'+(x-19)+'" x2="'+(x+19)+'" y1="'+stepY(ls)+'" y2="'+stepY(ls)+'"/>';
+          s+='<line class="stem" x1="'+(x+(dir>0?10:-10))+'" x2="'+(x+(dir>0?10:-10))+
+             '" y1="'+y+'" y2="'+(y-dir*46)+'"/>';
+          s+='<ellipse class="note'+(beats>=2?" half":"")+'" data-note="'+noteIdx+
              '" cx="'+x+'" cy="'+y+'" rx="11" ry="8" transform="rotate(-15 '+x+' '+y+')"/>';
+          if(beats===0.75||beats===3)
+            s+='<circle class="dot" cx="'+(x+17)+'" cy="'+(step%2===0?y-8:y)+'" r="3.2"/>';
+          var label=jpOf(midi);
           s+='<text class="note-label" data-label="'+noteIdx+'" x="'+x+'" y="180"'+
-             (MELODY_JP[midi].length>1?' textLength="29" lengthAdjust="spacingAndGlyphs"':'')+
-             '>'+MELODY_JP[midi]+'</text>';
+             (label.length>1?' textLength="29" lengthAdjust="spacingAndGlyphs"':'')+
+             '>'+label+'</text>';
           noteIdx++;
         });
-        var endX=barX+155;
-        if(bar===11){
+        /* beam consecutive short notes (dotted eighth + sixteenth) */
+        for(var i=0;i<placed.length;i++){
+          if(placed[i].beats>=1) continue;
+          var group=[placed[i]];
+          while(i+1<placed.length&&placed[i+1].beats<1){ i++; group.push(placed[i]); }
+          if(group.length<2) continue;
+          var first=group[0], last=group[group.length-1];
+          var beamY=first.dir>0?first.stemEndY:last.stemEndY-7;
+          s+='<rect class="beam" x="'+Math.min(first.stemX,last.stemX)+'" y="'+beamY+
+             '" width="'+Math.abs(last.stemX-first.stemX)+'" height="7"/>';
+          group.forEach(function(p){
+            if(p.beats===0.25){
+              var y2=p.dir>0?p.stemEndY+11:p.stemEndY-18;
+              s+='<rect class="beam" x="'+(p.stemX-15)+'" y="'+y2+'" width="15" height="7"/>';
+            }
+          });
+        }
+        var endX=barX+barW;
+        var isFinal=(sys===song.systems.length-1&&barPos===bars.length-1);
+        if(isFinal){
           s+='<line class="barline" x1="'+(endX-8)+'" x2="'+(endX-8)+'" y1="56" y2="120"/>';
           s+='<line class="barline final" x1="'+endX+'" x2="'+endX+'" y1="56" y2="120"/>';
         } else {
           s+='<line class="barline" x1="'+endX+'" x2="'+endX+'" y1="56" y2="120"/>';
         }
-      }
+        barX=endX;
+      });
       s+='</svg>';
       html+=s;
-    }
+    });
     staffWrap.innerHTML=html;
   }
 
@@ -1105,13 +1237,18 @@
       n.classList.toggle("on", !completed&&!playing&&i===pos);
     });
     if(completed){
-      nextNoteEl.innerHTML="できた！<small>きらきら星、最後まで弾けました</small>";
+      nextNoteEl.innerHTML="できた！<small>"+song.title+"、最後まで弾けました</small>";
     } else if(playing){
       nextNoteEl.innerHTML="お手本<small>聴きながら、音符の動きを目で追ってみて</small>";
+    } else if(pos===0){
+      nextNoteEl.innerHTML=jpOf(NOTES[0].midi)+"<small>"+song.firstHint+"</small>";
     } else {
       var note=NOTES[pos];
-      nextNoteEl.innerHTML=MELODY_JP[note.midi]+"<small>次はこの音 ・ "+(pos+1)+"音目／"+NOTES.length+"音 ・ "+
-        (note.bar+1)+"小節目"+(note.beats===2?" ・ 2拍のばす":"")+"</small>";
+      var barText=(song.pickup&&note.bar===0)?"出だし":(note.bar-song.pickup+1)+"小節目";
+      var beatText=note.beats===3?" ・ 3拍のばす":note.beats===2?" ・ 2拍のばす":
+        note.beats<1?" ・ 短い音":"";
+      nextNoteEl.innerHTML=jpOf(note.midi)+"<small>次はこの音 ・ "+(pos+1)+"音目／"+NOTES.length+"音 ・ "+
+        barText+beatText+"</small>";
     }
     var doneCount=completed?NOTES.length:pos;
     document.getElementById("melodyBar").style.width=(doneCount/NOTES.length*100)+"%";
@@ -1120,10 +1257,11 @@
     document.getElementById("statBest").textContent=bestStreak;
     document.getElementById("statMiss").textContent=missCount;
     document.getElementById("statLoops").textContent=loopCount;
-    melodyPianoEl.querySelectorAll(".wk").forEach(function(k){
+    melodyPianoEl.querySelectorAll("button").forEach(function(k){
       var m=parseInt(k.getAttribute("data-midi"),10);
       k.classList.toggle("target", hintOn&&!completed&&!playing&&m===NOTES[pos].midi);
     });
+    saveSongState();
   }
 
   function judgeNote(midi){
@@ -1135,12 +1273,12 @@
       if(streakCount>bestStreak) bestStreak=streakCount;
       if(pos>=NOTES.length){
         completed=true; loopCount++; chime();
-        setFeedback("完奏！きらきら星、最後まで弾けました（"+loopCount+"周目）。"+
+        setFeedback("完奏！"+song.title+"、最後まで弾けました（"+loopCount+"周目）。"+
           "もう一度弾き始めると、次の周が始まります。","good");
       } else if(streakCount>0&&streakCount%10===0){
-        setFeedback(streakCount+"音連続正解。その調子。次は「"+MELODY_JP[NOTES[pos].midi]+"」。","good");
+        setFeedback(streakCount+"音連続正解。その調子。次は「"+jpOf(NOTES[pos].midi)+"」。","good");
       } else {
-        setFeedback("正解。次は「"+MELODY_JP[NOTES[pos].midi]+"」です。");
+        setFeedback("正解。次は「"+jpOf(NOTES[pos].midi)+"」です。");
       }
     } else {
       missCount++; streakCount=0;
@@ -1149,35 +1287,58 @@
       flashTimer=setTimeout(function(){ flashIdx=-1; refreshMelody(); },500);
       if(midi%12===target.midi%12){
         setFeedback("音の種類は合ってるけど、高さが違います。次は"+
-          (target.midi===60?"真ん中のド":"「"+MELODY_JP[target.midi]+"」")+"です。","warn");
+          targetName(target.midi)+"です。","warn");
       } else {
-        setFeedback("弾いたのは「"+noteLabel(midi)+"」。次に弾くのは光っている「"+
-          MELODY_JP[target.midi]+"」です。","warn");
+        setFeedback("弾いたのは「"+jpOf(midi)+"」。次に弾くのは光っている「"+
+          jpOf(target.midi)+"」です。","warn");
       }
     }
     refreshMelody();
   }
   function onMelodyNoteOn(m){ judgeNote(m); }
 
-  /* model playback (beat scheduler, tempo can change mid-play) */
-  function scheduleBeat(beat,time){
-    if(beat>=TOTAL_BEATS){ uiQueue.push({time:time,kind:"end"}); return; }
-    if(clickOn) clickAt(beat%4===0,time);
-    var idx=-1;
-    for(var i=0;i<NOTES.length;i++){ if(NOTES[i].startBeat===beat){ idx=i; break; } }
-    if(idx>=0){
-      var beatDur=60/songBpm;
-      toneAt(noteFreq(NOTES[idx].midi),time,beatDur*NOTES[idx].beats*0.95,0.22);
+  /* model playback (event scheduler, tempo can change mid-play) */
+  function buildPlayEvents(){
+    var events=[];
+    song.bars.forEach(function(bar,bi){
+      var bb=song.barBeats[bi];
+      for(var b=0;b<bb;b++){
+        events.push({beat:song.barStarts[bi]+b,kind:"click",
+          accent:b===0&&bb>=song.beatsPerBar,
+          dot:bb>=song.beatsPerBar?b:(song.beatsPerBar-bb+b)});
+      }
+    });
+    NOTES.forEach(function(note,i){
+      events.push({beat:note.startBeat,kind:"note",idx:i});
+    });
+    events.push({beat:TOTAL_BEATS,kind:"end"});
+    events.sort(function(a,b){
+      if(a.beat!==b.beat) return a.beat-b.beat;
+      return (a.kind==="click"?0:1)-(b.kind==="click"?0:1);
+    });
+    return events;
+  }
+  function scheduleEvent(ev,time){
+    if(ev.kind==="click"){
+      if(clickOn) clickAt(ev.accent,time);
+      uiQueue.push({time:time,kind:"beat",dot:ev.dot});
+    } else if(ev.kind==="note"){
+      var note=NOTES[ev.idx], beatDur=60/songBpm;
+      toneAt(noteFreq(note.midi),time,Math.max(0.18,beatDur*note.beats*0.95),0.22);
+      uiQueue.push({time:time,kind:"note",idx:ev.idx});
+    } else {
+      uiQueue.push({time:time,kind:"end"});
     }
-    uiQueue.push({time:time,kind:"beat",beat:beat,idx:idx});
   }
   function applyUi(e){
     if(e.kind==="end"){ stopPlayback(true); return; }
-    if(e.idx>=0) playingIdx=e.idx;
-    beatDotsEl.querySelectorAll("i").forEach(function(d,i){
-      d.classList.toggle("on",i===e.beat%4);
-      d.classList.toggle("first",i===0);
-    });
+    if(e.kind==="note") playingIdx=e.idx;
+    if(e.kind==="beat"){
+      beatDotsEl.querySelectorAll("i").forEach(function(d,i){
+        d.classList.toggle("on",i===e.dot);
+        d.classList.toggle("first",i===0);
+      });
+    }
     refreshMelody();
   }
   function uiLoop(){
@@ -1189,16 +1350,19 @@
   function startPlayback(){
     var c=audio(); if(!c) return;
     playing=true; playingIdx=-1; uiQueue=[];
-    nextBeat=0; nextBeatTime=c.currentTime+0.1;
+    playEvents=buildPlayEvents();
+    nextEventIdx=0; nextEventTime=c.currentTime+0.1;
     songPlayBtn.textContent="■ お手本を止める";
     songPlayBtn.classList.add("stop");
     setFeedback("お手本を再生しています。音符が光る順番を目で追ってみて。");
     refreshMelody();
     schedId=setInterval(function(){
-      while(nextBeatTime<c.currentTime+0.15&&nextBeat<=TOTAL_BEATS){
-        scheduleBeat(nextBeat,nextBeatTime);
-        nextBeatTime+=60/songBpm;
-        nextBeat++;
+      while(nextEventIdx<playEvents.length&&nextEventTime<c.currentTime+0.15){
+        var ev=playEvents[nextEventIdx];
+        scheduleEvent(ev,nextEventTime);
+        nextEventIdx++;
+        if(nextEventIdx<playEvents.length)
+          nextEventTime+=(playEvents[nextEventIdx].beat-ev.beat)*60/songBpm;
       }
     },25);
     uiLoop();
@@ -1223,6 +1387,7 @@
     document.getElementById("songBpmRange").value=songBpm;
     document.getElementById("songBpmPct").textContent=
       songBpm<=66?"ゆっくり":(songBpm<=92?"ふつう":"はやめ");
+    saveSongState();
   }
   document.getElementById("songBpmDown").onclick=function(){ setSongBpm(songBpm-4); };
   document.getElementById("songBpmUp").onclick=function(){ setSongBpm(songBpm+4); };
@@ -1241,20 +1406,55 @@
   };
   document.getElementById("songRestartBtn").onclick=function(){
     pos=0; completed=false; streakCount=0; flashIdx=-1;
-    setFeedback("最初に戻りました。光っている「ド」からどうぞ。");
+    setFeedback("最初に戻りました。光っている「"+jpOf(NOTES[0].midi)+"」からどうぞ。");
     refreshMelody();
   };
   document.getElementById("songBackBtn").onclick=function(){
     if(completed) completed=false;
     else if(pos>0) pos--;
-    setFeedback("1音戻りました。次は「"+MELODY_JP[NOTES[pos].midi]+"」です。");
+    setFeedback("1音戻りました。次は「"+jpOf(NOTES[pos].midi)+"」です。");
     refreshMelody();
   };
   document.getElementById("songResetBtn").onclick=function(){
     pos=0; completed=false; streakCount=0; bestStreak=0; missCount=0; loopCount=0;
-    setFeedback("記録をリセットしました。光っている「ド」からどうぞ。");
+    setFeedback("記録をリセットしました。光っている「"+jpOf(NOTES[0].midi)+"」からどうぞ。");
     refreshMelody();
   };
+
+  function applySong(feedback){
+    document.querySelectorAll("[data-song-id]").forEach(function(b){
+      b.setAttribute("aria-pressed",b.getAttribute("data-song-id")===song.id?"true":"false");
+    });
+    document.getElementById("songTitle").textContent=song.title;
+    document.getElementById("songMeta").innerHTML=song.meta;
+    document.getElementById("songLede").innerHTML=song.lede;
+    document.getElementById("staffNote").textContent=song.staffNote;
+    document.getElementById("songTips").innerHTML=
+      song.tips.map(function(t){ return "<li>"+t+"</li>"; }).join("");
+    var dots="";
+    for(var i=0;i<song.beatsPerBar;i++) dots+="<i></i>";
+    beatDotsEl.innerHTML=dots;
+    flashIdx=-1; playingIdx=-1;
+    renderStaff();
+    setSongBpm(songBpm);
+    if(feedback) setFeedback(feedback);
+    refreshMelody();
+  }
+  function selectSong(id){
+    var found=null;
+    SONGS.forEach(function(s){ if(s.id===id) found=s; });
+    if(!found||found===song) return;
+    stopPlayback(false);
+    saveSongState();
+    song=found; NOTES=song.notes; TOTAL_BEATS=song.totalBeats;
+    loadSongState();
+    applySong(pos>0&&!completed
+      ? "「"+song.title+"」の続きから。次は「"+jpOf(NOTES[pos].midi)+"」です。"
+      : song.startFeedback);
+  }
+  document.querySelectorAll("[data-song-id]").forEach(function(b){
+    b.onclick=function(){ selectSong(b.getAttribute("data-song-id")); };
+  });
 
   function setMode(mode){
     appMode=mode;
@@ -1273,10 +1473,10 @@
   document.getElementById("modeFlowBtn").onclick=function(){ setMode("flow"); };
   document.getElementById("modeSongBtn").onclick=function(){ setMode("song"); };
 
-  renderStaff();
   buildMelodyPiano();
-  setSongBpm(80);
-  refreshMelody();
+  loadSongState();
+  applySong(song.startFeedback);
+
 
   /* ---------- render ---------- */
   function renderList(){
