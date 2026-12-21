@@ -344,7 +344,7 @@
       <button type="button" data-song-id="mary" aria-pressed="false">メリーさんのひつじ<span class="sub">26音 ／ 4分の4拍子 ／ 黒鍵なし</span></button>
       <button type="button" data-song-id="alps" aria-pressed="false">アルプス一万尺<span class="sub">53音 ／ ランラの続きまで ／ ファ♯だけ黒鍵</span></button>
       <button type="button" data-song-id="elise" aria-pressed="false">エリーゼのために<span class="sub">35音 ／ 冒頭フレーズ ／ レ♯・ソ♯が黒鍵</span></button>
-      <button type="button" data-song-id="canon" aria-pressed="false">カノン<span class="sub">16音 ／ 4分の4拍子 ／ ファ♯だけ黒鍵</span></button>
+      <button type="button" data-song-id="wedding" aria-pressed="false">結婚行進曲<span class="sub">ワーグナー ／ 36音 ／ 黒鍵なし</span></button>
     </div>
     <div class="song-head">
       <h2 id="songTitle">きらきら星</h2>
@@ -1226,32 +1226,39 @@
       ],
       state:{pos:0,completed:false,streak:0,best:0,miss:0,loops:0,bpm:72}
     },
-    { id:"canon", title:"カノン",
-      meta:'ト長調 ／ 4分の4拍子 ／ <b>右手メロディ</b>',
-      lede:'パッヘルベルのカノンの、有名な旋律です。弾きやすい<b>ト長調</b>に移してあります（原曲はニ長調）。'+
-        '16音すべて2拍ずつで、黒鍵は<b>ファ♯の1つだけ</b>。低いラまで下がっていく、ゆったりした曲です。'+
+    { id:"wedding", title:"結婚行進曲",
+      meta:'ワーグナー ／ ハ長調 ／ 4分の4拍子 ／ <b>右手メロディ</b>',
+      lede:'結婚式で新婦が入場するときの、あの曲です。ワーグナーの歌劇『ローエングリン』の「婚礼の合唱」で、'+
+        '弾きやすい<b>ハ長調</b>に移してあるので<b>黒鍵はなし</b>。使う音は <b>ソ・ラ・シ・高いド・高いレ・高いミ・高いファ・高いソ</b> です。'+
         '<b>光っている音が「次に弾く音」</b>です。MIDIキーボードでも、下の鍵盤タップでも判定します。',
-      staffNote:"音符の下がドレミ。白い音符はすべて2拍のばします。五線の左の♯は「ファは半音上げる（黒鍵）」という印です。弾けた音は緑に変わります。",
-      startFeedback:"光っている「シ」から。高いドのすぐ左隣です。2拍ずつ、ゆったり弾いてみて。MIDIキーボードを繋げば実機でも判定します。",
-      firstHint:"最初は高いドの左隣のシから",
-      beatsPerBar:4, timeSig:[4,4], keyFlats:0, keySharps:1,
-      jp:{57:"ラ",59:"シ",60:"ド",62:"レ",64:"ミ",66:"ファ♯",67:"ソ",69:"ラ",71:"シ"},
+      staffNote:"音符の下がドレミ。白い音符は2拍、棒のない白い音符は4拍のばします。点のついた黒い音符は1拍半、その次の短い音は半拍です。弾けた音は緑に変わります。",
+      startFeedback:"光っている「ソ」から。ソを2拍のばして、高いドへ跳びます。速さは自由、自分のペースで1音ずつ。MIDIキーボードを繋げば実機でも判定します。",
+      firstHint:"最初はソから、高いドへ跳ぶ",
+      beatsPerBar:4, timeSig:[4,4], keyFlats:0,
+      jp:{67:"ソ",69:"ラ",71:"シ",72:"ド",74:"レ",76:"ミ",77:"ファ",79:"ソ"},
       bars:[
-        [[71,2],[69,2]], [[67,2],[66,2]],
-        [[64,2],[62,2]], [[64,2],[66,2]],
-        [[67,2],[66,2]], [[64,2],[62,2]],
-        [[60,2],[59,2]], [[60,2],[57,2]]
+        [[67,2],[72,1.5],[72,0.5]], [[72,4]],
+        [[67,2],[74,1.5],[71,0.5]], [[72,4]],
+        [[67,2],[72,1.5],[77,0.5]], [[77,2],[76,1.5],[74,0.5]],
+        [[72,2],[71,1.5],[72,0.5]], [[74,4]],
+        [[67,2],[72,1.5],[72,0.5]], [[72,4]],
+        [[67,2],[74,1.5],[71,0.5]], [[72,4]],
+        [[67,2],[72,1.5],[76,0.5]], [[79,2],[76,1.5],[72,0.5]],
+        [[69,2],[74,1.5],[76,0.5]], [[72,4]]
       ],
-      systems:[[0,1,2,3],[4,5,6,7]],
+      systems:[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15]],
       systemLabels:[
-        "1段目：シラソファ♯　ミレミファ♯",
-        "2段目：ソファ♯ミレ　ドシドラ"
+        "1段目：ソドドドー　ソレシドー",
+        "2段目：ソドファファミレ　ドシドレー",
+        "3段目：ソドドドー　ソレシドー",
+        "4段目：ソドミソミド　ラレミドー"
       ],
       tips:[
-        "<b>階段を下りていく旋律。</b>シ・ラ・ソ・ファ♯・ミ・レと、1つずつ下がっていきます。指を順番に置いていくイメージで。",
-        "<b>ファ♯は黒鍵1つだけ。</b>ファの鍵盤のすぐ右隣の黒鍵。何度も出てくるので、場所を覚えると楽になります。",
-        "<b>低いシとラ。</b>最後の方は真ん中のドより左へ。ドのすぐ左隣がシ、その左がラです。",
-        "<b>終わったら最初へ戻れる。</b>カノンは同じ旋律を繰り返す曲なので、最後のラから最初のシへ戻って何周でも弾けます。",
+        "<b>リズムの形は繰り返し。</b>「ターーン、タッタ、ターーーー」と、2拍のばして、1拍半＋半拍、最後に4拍。これがこの曲の基本の形です。お手本を聴いて真似するのが早いです。",
+        "<b>ソから高いドへ跳ぶ。</b>出だしはソをのばしてから、高いドへ跳びます。跳ぶ前に、高いドの場所を目で確認して。",
+        "<b>1段目と3段目は同じ。</b>前半を覚えれば、3段目はそのまま弾けます。違うのは2段目と4段目の後半だけです。",
+        "<b>高いファと高いソ。</b>2段目に高いファ、4段目に一番高いソが出てきます。下の鍵盤では右の方です。場所を先に見ておくと安心です。",
+        "<b>最後はラから。</b>4段目の最後はラから高いレ、高いミと上がって、高いドで4拍のばして終わります。",
         "<b>間違えても大丈夫。</b>判定は止まらず待ってくれます。次に弾く音は光り続けているので、落ち着いて探して。"
       ],
       state:{pos:0,completed:false,streak:0,best:0,miss:0,loops:0,bpm:80}
@@ -1310,6 +1317,8 @@
     if(midi===72) return "高いド";
     if(midi===74) return "高いレ";
     if(midi===76) return "高いミ";
+    if(midi===77) return "高いファ";
+    if(midi===79) return "高いソ";
     return "「"+jpOf(midi)+"」";
   }
 
@@ -1391,7 +1400,7 @@
                '" y1="'+y+'" y2="'+(y-dir*46)+'"/>';
           s+='<ellipse class="note'+(beats>=2?" half":"")+'" data-note="'+noteIdx+
              '" cx="'+x+'" cy="'+y+'" rx="11" ry="8" transform="rotate(-15 '+x+' '+y+')"/>';
-          if(beats===0.75||beats===3)
+          if(beats===0.75||beats===1.5||beats===3)
             s+='<circle class="dot" cx="'+(x+17)+'" cy="'+(step%2===0?y-8:y)+'" r="3.2"/>';
           var label=jpOf(midi);
           s+='<text class="note-label" data-label="'+noteIdx+'" x="'+x+'" y="180"'+
@@ -1445,7 +1454,7 @@
 
   function buildMelodyPiano(){
     /* base range is middle C to the C above; widen it when the song
-       reaches below or above that (カノンの低いラ、エリーゼの高いミなど) */
+       reaches below or above that (結婚行進曲の高いソ、エリーゼの高いミなど) */
     var isWhite=function(m){ return [0,2,4,5,7,9,11].indexOf(m%12)>=0; };
     var low=60, high=72;
     NOTES.forEach(function(n){
@@ -1508,7 +1517,7 @@
     } else {
       var note=NOTES[pos];
       var barText=(song.pickup&&note.bar===0)?"出だし":(note.bar-song.pickup+1)+"小節目";
-      var beatText=note.beats===4?" ・ 4拍のばす":note.beats===3?" ・ 3拍のばす":note.beats===2?" ・ 2拍のばす":
+      var beatText=note.beats===4?" ・ 4拍のばす":note.beats===3?" ・ 3拍のばす":note.beats===2?" ・ 2拍のばす":note.beats===1.5?" ・ 1拍半のばす":
         note.beats<1?" ・ 短い音":"";
       nextNoteEl.innerHTML=jpOf(note.midi)+"<small>次はこの音 ・ "+(pos+1)+"音目／"+NOTES.length+"音 ・ "+
         barText+beatText+"</small>";
