@@ -296,7 +296,7 @@
 
   <div class="mode-tabs" role="group" aria-label="モードの切り替え">
     <button type="button" id="modeFlowBtn" aria-pressed="true">いつもの練習フロー<span class="sub">姿勢から振り返りまで、8ステップ</span></button>
-    <button type="button" id="modeSongBtn" aria-pressed="false">曲練習<span class="sub">全8曲、五線譜とドレミつき</span></button>
+    <button type="button" id="modeSongBtn" aria-pressed="false">曲練習<span class="sub">全9曲、五線譜とドレミつき</span></button>
   </div>
 
 
@@ -345,6 +345,7 @@
       <button type="button" data-song-id="alps" aria-pressed="false">アルプス一万尺<span class="sub">53音 ／ ランラの続きまで ／ ファ♯だけ黒鍵</span></button>
       <button type="button" data-song-id="elise" aria-pressed="false">エリーゼのために<span class="sub">35音 ／ 冒頭フレーズ ／ レ♯・ソ♯が黒鍵</span></button>
       <button type="button" data-song-id="wedding" aria-pressed="false">結婚行進曲<span class="sub">ワーグナー ／ 36音 ／ 黒鍵なし</span></button>
+      <button type="button" data-song-id="kuma" aria-pressed="false">森のくまさん<span class="sub">32音 ／ 4分の4拍子 ／ ファ♯とミ♭が黒鍵</span></button>
     </div>
     <div class="song-head">
       <h2 id="songTitle">きらきら星</h2>
@@ -1296,6 +1297,45 @@
         "<b>間違えても大丈夫。</b>判定は止まらず待ってくれます。次に弾く音は光り続けているので、落ち着いて探して。"
       ],
       state:{pos:0,completed:false,streak:0,best:0,miss:0,loops:0,bpm:80}
+    },
+    { id:"kuma", title:"森のくまさん",
+      meta:'アメリカ民謡 ／ ハ長調 ／ 4分の4拍子 ／ <b>右手メロディ</b>',
+      lede:'「ある日 森の中 くまさんに 出会った」の曲です。使う音は <b>ド・レ・ミ♭・ミ・ファ・ファ♯・ソ・ラ・シ・高いド</b> で、'+
+        '黒鍵は<b>ファ♯とミ♭</b>。短い3音のあとに長くのばして1拍休む、掛け合いの形が繰り返されます。'+
+        '<b>光っている音が「次に弾く音」</b>です。MIDIキーボードでも、下の鍵盤タップでも判定します。',
+      staffNote:"音符の下がドレミ。線でつながった3音は短く弾き、点のついた黒い音符は1拍半のばします。𝄽は休む印です。音符の左の♯は半音上げて、♭は半音下げて、どちらも黒鍵で弾きます。白い音符は2拍、最後のドは4拍のばします。弾けた音は緑に変わります。",
+      startFeedback:"光っている「ソ」から。ソ・ファ♯・ソと短く3音、ミを長くのばします。速さは自由、自分のペースで1音ずつ。MIDIキーボードを繋げば実機でも判定します。",
+      firstHint:"最初はソから、短く3音",
+      beatsPerBar:4, timeSig:[4,4], keyFlats:0, beamBeats:1.5,
+      accidentals:{63:"♭",66:"♯"},
+      steps:{63:30},
+      jp:{60:"ド",62:"レ",63:"ミ♭",64:"ミ",65:"ファ",66:"ファ♯",67:"ソ",69:"ラ",71:"シ",72:"ド"},
+      bars:[
+        [[67,0.5],[66,0.5],[67,0.5],[64,1.5],[0,1]],
+        [[64,0.5],[63,0.5],[64,0.5],[60,1.5],[0,1]],
+        [[64,0.5],[62,0.5],[60,0.5],[62,1.5],[0,1]],
+        [[67,0.5],[69,0.5],[67,0.5],[64,1.5],[0,1]],
+        [[67,0.5],[69,0.5],[71,0.5],[72,1.5],[0,1]],
+        [[67,1],[64,1],[60,2]],
+        [[69,2],[0,0.5],[69,0.5],[71,0.5],[69,0.5]],
+        [[67,1],[65,1],[64,1],[62,1]],
+        [[60,4]]
+      ],
+      systems:[[0,1,2],[3,4,5],[6,7,8]],
+      systemLabels:[
+        "1段目：ソファ♯ソミー　ミミ♭ミドー　ミレドレー",
+        "2段目：ソラソミー　ソラシドー　ソミドー",
+        "3段目：ラーラシラ　ソファミレ　ドーーー"
+      ],
+      tips:[
+        "<b>形は「短く3音、長く1音、1拍休む」。</b>1段目と2段目の前半はこの形の繰り返しです。休むところで次の音の場所を見ておくと安心です。お手本を聴いて真似するのが早いです。",
+        "<b>ファ♯は黒鍵。</b>ファの鍵盤のすぐ右隣の黒鍵。出だしのソ・ファ♯・ソで1回だけ出てきます。",
+        "<b>ミ♭も黒鍵。</b>ミの鍵盤のすぐ左隣の黒鍵です。ミ・ミ♭・ミと、隣の黒鍵を挟んで戻ってきます。",
+        "<b>ソラシドで高いドへ。</b>2段目の真ん中、ソから階段を上がって高いドに着きます。シのすぐ右隣です。",
+        "<b>最後は階段を下りる。</b>ソ・ファ・ミ・レ・ドと順に下りて、ドを4拍のばして終わります。ここはファもミも白鍵です。",
+        "<b>間違えても大丈夫。</b>判定は止まらず待ってくれます。次に弾く音は光り続けているので、落ち着いて探して。"
+      ],
+      state:{pos:0,completed:false,streak:0,best:0,miss:0,loops:0,bpm:88}
     }
   ];
   SONGS.forEach(function(s){
@@ -1429,7 +1469,8 @@
             s+='<line class="ledger" x1="'+(x-19)+'" x2="'+(x+19)+'" y1="'+stepY(ls)+'" y2="'+stepY(ls)+'"/>';
           if(song.accidentals&&song.accidentals[midi])
             s+='<text class="accidental" x="'+(x-24)+'" y="'+(y+11)+
-               '" text-anchor="middle">♯</text>';
+               '" text-anchor="middle">'+
+               (song.accidentals[midi]==="♭"?"♭":"♯")+'</text>';
           if(beats<4)
             s+='<line class="stem" x1="'+(x+(dir>0?10:-10))+'" x2="'+(x+(dir>0?10:-10))+
                '" y1="'+y+'" y2="'+(y-dir*46)+'"/>';
@@ -1456,7 +1497,7 @@
           if(placed[i].beats>=1) continue;
           if(song.noBeam){ s+=flagPath(placed[i]); continue; }
           var group=[placed[i]], groupBeats=placed[i].beats;
-          while(i+1<placed.length&&placed[i+1].beats<1&&groupBeats<1){
+          while(i+1<placed.length&&placed[i+1].beats<1&&groupBeats<(song.beamBeats||1)){
             i++; group.push(placed[i]); groupBeats+=placed[i].beats;
           }
           if(group.length<2){ s+=flagPath(group[0]); continue; }
