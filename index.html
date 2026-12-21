@@ -194,7 +194,7 @@
   .song{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:20px;
     box-shadow:var(--shadow);padding:clamp(18px,4vw,30px)}
   .song-picker{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-  .song-picker button{flex:1 1 200px;padding:.8rem 1rem;font-size:1.02rem;border-radius:16px;text-align:left}
+  .song-picker button{flex:1 1 150px;padding:.8rem 1rem;font-size:1.02rem;border-radius:16px;text-align:left}
   .song-picker button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   .song-picker .sub{display:block;font-size:.82rem;font-weight:700;opacity:.75;margin-top:2px}
   .song-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline}
@@ -294,7 +294,7 @@
 
   <div class="mode-tabs" role="group" aria-label="モードの切り替え">
     <button type="button" id="modeFlowBtn" aria-pressed="true">いつもの練習フロー<span class="sub">姿勢から振り返りまで、8ステップ</span></button>
-    <button type="button" id="modeSongBtn" aria-pressed="false">曲練習<span class="sub">きらきら星・ハッピーバースデー・猫踏んじゃった</span></button>
+    <button type="button" id="modeSongBtn" aria-pressed="false">曲練習<span class="sub">きらきら星・ハッピーバースデー・猫踏んじゃった・チューリップ・かえるのうた</span></button>
   </div>
 
 
@@ -338,6 +338,8 @@
       <button type="button" data-song-id="twinkle" aria-pressed="true">きらきら星<span class="sub">42音 ／ 4分の4拍子 ／ 黒鍵なし</span></button>
       <button type="button" data-song-id="birthday" aria-pressed="false">ハッピーバースデー<span class="sub">25音 ／ 4分の3拍子 ／ シ♭だけ黒鍵</span></button>
       <button type="button" data-song-id="neko" aria-pressed="false">猫踏んじゃった<span class="sub">28音 ／ 4分の4拍子 ／ ファ以外は黒鍵</span></button>
+      <button type="button" data-song-id="tulip" aria-pressed="false">チューリップ<span class="sub">38音 ／ 4分の4拍子 ／ 黒鍵なし</span></button>
+      <button type="button" data-song-id="frog" aria-pressed="false">かえるのうた<span class="sub">29音 ／ 4分の4拍子 ／ 黒鍵なし・休符あり</span></button>
     </div>
     <div class="song-head">
       <h2 id="songTitle">きらきら星</h2>
@@ -1080,6 +1082,72 @@
         "<b>間違えても大丈夫。</b>判定は止まらず待ってくれます。次に弾く音は光り続けているので、落ち着いて探して。"
       ],
       state:{pos:0,completed:false,streak:0,best:0,miss:0,loops:0,bpm:96}
+    },
+    { id:"tulip", title:"チューリップ",
+      meta:'ハ長調 ／ 4分の4拍子 ／ <b>右手メロディ</b>',
+      lede:'使う音は <b>ド・レ・ミ・ソ・ラ</b> の5つだけ。ファもシも出てこないので、黒鍵はなし。'+
+        '五線譜の音符の下にドレミが書いてあるので、読めなくても大丈夫。'+
+        '<b>光っている音が「次に弾く音」</b>です。MIDIキーボードでも、下の鍵盤タップでも判定します。',
+      staffNote:"音符の下がドレミ。白い音符は2拍のばします。最後のドだけ、棒のない白い音符で4拍のばして終わりです。弾けた音は緑に変わります。",
+      startFeedback:"光っている「ド」から弾いてみて。速さは自由、自分のペースで1音ずつ。MIDIキーボードを繋げば実機でも判定します。",
+      firstHint:"最初は真ん中のドから",
+      beatsPerBar:4, timeSig:[4,4], keyFlats:0,
+      jp:{60:"ド",62:"レ",64:"ミ",67:"ソ",69:"ラ"},
+      bars:[
+        [[60,1],[62,1],[64,2]], [[60,1],[62,1],[64,2]],
+        [[67,1],[64,1],[62,1],[60,1]], [[62,1],[64,1],[62,2]],
+        [[60,1],[62,1],[64,2]], [[60,1],[62,1],[64,2]],
+        [[67,1],[64,1],[62,1],[60,1]], [[62,1],[64,1],[60,2]],
+        [[67,1],[67,1],[64,1],[67,1]], [[69,1],[69,1],[67,2]],
+        [[64,1],[64,1],[62,1],[62,1]], [[60,4]]
+      ],
+      systems:[[0,1,2,3],[4,5,6,7],[8,9,10,11]],
+      systemLabels:[
+        "1段目：さいた さいた チューリップの はなが",
+        "2段目：ならんだ ならんだ あかしろきいろ",
+        "3段目：どの花見ても きれいだな"
+      ],
+      tips:[
+        "<b>手の置き方。</b>親指をドに置くと、小指がソに届きます。ラだけ小指を少し右へずらして。",
+        "<b>1段目と2段目はほぼ同じ。</b>違うのは最後だけ。1段目はレで終わって「まだ続く」感じ、2段目はドで終わって落ち着きます。",
+        "<b>ミーは2拍。</b>「さいたー」のミなど、白い音符のところは少し長くのばして息を整える。",
+        "<b>3段目はソから。</b>ソソミソ、ララソーと、高いところから始まります。ここだけ形が変わるので、ゆっくり確認して。",
+        "<b>最後のドは4拍。</b>棒のない白い音符。長くのばして、きれいに終わりましょう。",
+        "<b>間違えても大丈夫。</b>判定は止まらず待ってくれます。次に弾く音は光り続けているので、落ち着いて探して。"
+      ],
+      state:{pos:0,completed:false,streak:0,best:0,miss:0,loops:0,bpm:88}
+    },
+    { id:"frog", title:"かえるのうた",
+      meta:'ハ長調 ／ 4分の4拍子 ／ <b>右手メロディ</b>',
+      lede:'使う音は <b>ド・レ・ミ・ファ・ソ・ラ</b> の6つだけ。黒鍵はなし。'+
+        'この曲は<b>休むところ（休符）</b>と、後半の短い音の階段がポイントです。'+
+        '五線譜の音符の下にドレミが書いてあるので、読めなくても大丈夫。'+
+        '<b>光っている音が「次に弾く音」</b>です。MIDIキーボードでも、下の鍵盤タップでも判定します。',
+      staffNote:"音符の下がドレミ。𝄽は1拍休む印で、「クワッ」のあととフレーズの終わりは1拍お休みします。線でつながった2音ずつの8音（ケロケロ…）は、短く2つずつ弾きます。弾けた音は緑に変わります。",
+      startFeedback:"光っている「ド」から弾いてみて。速さは自由、自分のペースで1音ずつ。MIDIキーボードを繋げば実機でも判定します。",
+      firstHint:"最初は真ん中のドから",
+      beatsPerBar:4, timeSig:[4,4], keyFlats:0,
+      jp:{60:"ド",62:"レ",64:"ミ",65:"ファ",67:"ソ",69:"ラ"},
+      bars:[
+        [[60,1],[62,1],[64,1],[65,1]], [[64,1],[62,1],[60,1],[0,1]],
+        [[64,1],[65,1],[67,1],[69,1]], [[67,1],[65,1],[64,1],[0,1]],
+        [[60,1],[0,1],[60,1],[0,1]], [[60,1],[0,1],[60,1],[0,1]],
+        [[60,0.5],[60,0.5],[62,0.5],[62,0.5],[64,0.5],[64,0.5],[65,0.5],[65,0.5]],
+        [[64,1],[62,1],[60,1],[0,1]]
+      ],
+      systems:[[0,1,2,3],[4,5,6,7]],
+      systemLabels:[
+        "1段目：かえるのうたが きこえてくるよ",
+        "2段目：クワッ×4　ケロケロ×4　クワッ×3"
+      ],
+      tips:[
+        "<b>手の置き方。</b>親指をドに置くと、小指がソに届きます。ラだけ小指を少し右へずらして。",
+        "<b>休むのも演奏。</b>𝄽のところは1拍お休み。「クワッ、クワッ」と、音を切って休む感じがこの曲らしさです。お手本を聴くと分かりやすいです。",
+        "<b>ケロケロの階段。</b>ドド・レレ・ミミ・ファファと、同じ音を2回ずつ弾きながら上がっていきます。最初はゆっくり、2つずつのまとまりで。",
+        "<b>輪唱の曲。</b>2小節遅れで追いかけると輪唱になります。慣れたら、お手本を聴きながらずらして弾くのも楽しいです。",
+        "<b>間違えても大丈夫。</b>判定は止まらず待ってくれます。次に弾く音は光り続けているので、落ち着いて探して。"
+      ],
+      state:{pos:0,completed:false,streak:0,best:0,miss:0,loops:0,bpm:96}
     }
   ];
   SONGS.forEach(function(s){
@@ -1197,8 +1265,9 @@
             s+='<line class="ledger" x1="'+(x-19)+'" x2="'+(x+19)+'" y1="'+stepY(ls)+'" y2="'+stepY(ls)+'"/>';
           for(ls=40;ls<=step;ls+=2)
             s+='<line class="ledger" x1="'+(x-19)+'" x2="'+(x+19)+'" y1="'+stepY(ls)+'" y2="'+stepY(ls)+'"/>';
-          s+='<line class="stem" x1="'+(x+(dir>0?10:-10))+'" x2="'+(x+(dir>0?10:-10))+
-             '" y1="'+y+'" y2="'+(y-dir*46)+'"/>';
+          if(beats<4)
+            s+='<line class="stem" x1="'+(x+(dir>0?10:-10))+'" x2="'+(x+(dir>0?10:-10))+
+               '" y1="'+y+'" y2="'+(y-dir*46)+'"/>';
           s+='<ellipse class="note'+(beats>=2?" half":"")+'" data-note="'+noteIdx+
              '" cx="'+x+'" cy="'+y+'" rx="11" ry="8" transform="rotate(-15 '+x+' '+y+')"/>';
           if(beats===0.75||beats===3)
@@ -1212,8 +1281,10 @@
         /* beam consecutive short notes (dotted eighth + sixteenth) */
         for(var i=0;i<placed.length;i++){
           if(placed[i].beats>=1) continue;
-          var group=[placed[i]];
-          while(i+1<placed.length&&placed[i+1].beats<1){ i++; group.push(placed[i]); }
+          var group=[placed[i]], groupBeats=placed[i].beats;
+          while(i+1<placed.length&&placed[i+1].beats<1&&groupBeats<1){
+            i++; group.push(placed[i]); groupBeats+=placed[i].beats;
+          }
           if(group.length<2) continue;
           var first=group[0], last=group[group.length-1];
           var beamY=first.dir>0?first.stemEndY:last.stemEndY-7;
@@ -1294,7 +1365,7 @@
     } else {
       var note=NOTES[pos];
       var barText=(song.pickup&&note.bar===0)?"出だし":(note.bar-song.pickup+1)+"小節目";
-      var beatText=note.beats===3?" ・ 3拍のばす":note.beats===2?" ・ 2拍のばす":
+      var beatText=note.beats===4?" ・ 4拍のばす":note.beats===3?" ・ 3拍のばす":note.beats===2?" ・ 2拍のばす":
         note.beats<1?" ・ 短い音":"";
       nextNoteEl.innerHTML=jpOf(note.midi)+"<small>次はこの音 ・ "+(pos+1)+"音目／"+NOTES.length+"音 ・ "+
         barText+beatText+"</small>";
