@@ -296,7 +296,7 @@
 
   <div class="mode-tabs" role="group" aria-label="モードの切り替え">
     <button type="button" id="modeFlowBtn" aria-pressed="true">いつもの練習フロー<span class="sub">姿勢から振り返りまで、8ステップ</span></button>
-    <button type="button" id="modeSongBtn" aria-pressed="false">曲練習<span class="sub">全9曲、五線譜とドレミつき</span></button>
+    <button type="button" id="modeSongBtn" aria-pressed="false">曲練習<span class="sub">全8曲、五線譜とドレミつき</span></button>
   </div>
 
 
@@ -339,7 +339,6 @@
     <div class="song-picker" role="group" aria-label="曲の選択">
       <button type="button" data-song-id="twinkle" aria-pressed="true">きらきら星<span class="sub">42音 ／ 4分の4拍子 ／ 黒鍵なし</span></button>
       <button type="button" data-song-id="birthday" aria-pressed="false">ハッピーバースデー<span class="sub">25音 ／ 4分の3拍子 ／ シ♭だけ黒鍵</span></button>
-      <button type="button" data-song-id="neko" aria-pressed="false">猫踏んじゃった<span class="sub">28音 ／ 4分の4拍子 ／ ファ以外は黒鍵</span></button>
       <button type="button" data-song-id="tulip" aria-pressed="false">チューリップ<span class="sub">38音 ／ 4分の4拍子 ／ 黒鍵なし</span></button>
       <button type="button" data-song-id="frog" aria-pressed="false">かえるのうた<span class="sub">29音 ／ 4分の4拍子 ／ 黒鍵なし・休符あり</span></button>
       <button type="button" data-song-id="mary" aria-pressed="false">メリーさんのひつじ<span class="sub">26音 ／ 4分の4拍子 ／ 黒鍵なし</span></button>
@@ -1052,42 +1051,6 @@
         "<b>間違えても大丈夫。</b>判定は止まらず待ってくれます。次に弾く音は光り続けているので、落ち着いて探して。"
       ],
       state:{pos:0,completed:false,streak:0,best:0,miss:0,loops:0,bpm:90}
-    },
-    { id:"neko", title:"猫踏んじゃった",
-      meta:'変ト長調 ／ 4分の4拍子 ／ <b>右手メロディ</b>',
-      lede:'使う音は <b>ミ♭・レ♭・ソ♭・ファ</b> の4つだけ。本来の調なので、ファ以外は全部黒鍵です。'+
-        '五線譜の音符の下にドレミが書いてあるので、読めなくても大丈夫。'+
-        '<b>光っている音が「次に弾く音」</b>です。MIDIキーボードでも、下の鍵盤タップでも判定します。',
-      staffNote:"音符の下がドレミ。𝄽は1拍休む印で、線でつながったミ♭・レ♭は短く2つ弾きます。五線の左に♭が6つ並ぶのは変ト長調の印で、ミ・レ・ソは半音下げて黒鍵で弾きます。弾けた音は緑に変わります。",
-      startFeedback:"光っている「ミ♭」から。最初は短く2回、「タン・タ」で入ります。速さは自由、自分のペースで1音ずつ。MIDIキーボードを繋げば実機でも判定します。",
-      firstHint:"最初は黒鍵のミ♭から、短く2回",
-      beatsPerBar:4, timeSig:[4,4], keyFlats:6,
-      jp:{61:"レ♭",63:"ミ♭",65:"ファ",66:"ソ♭"},
-      steps:{61:29,63:30,65:31,66:32},
-      bars:[
-        [[63,0.5],[61,0.5]],
-        [[0,1],[66,1],[66,1],[63,0.5],[61,0.5]],
-        [[0,1],[66,1],[66,1],[63,0.5],[61,0.5]],
-        [[0,1],[66,1],[0,1],[66,1]],
-        [[0,1],[65,1],[65,1],[63,0.5],[61,0.5]],
-        [[0,1],[65,1],[65,1],[63,0.5],[61,0.5]],
-        [[0,1],[65,1],[65,1],[63,0.5],[61,0.5]],
-        [[0,1],[65,1],[0,1],[65,1]],
-        [[0,1],[66,1],[66,1],[0,1]]
-      ],
-      systems:[[0,1,2,3],[4,5,6,7,8]],
-      systemLabels:[
-        "1段目：ソ♭のフレーズ",
-        "2段目：ファのフレーズ → ソ♭でおわり"
-      ],
-      tips:[
-        "<b>黒鍵の場所。</b>ミ♭・レ♭は、2つ並んだ黒鍵を右から左へ。ソ♭は3つ並んだ黒鍵の一番左。ファだけ白鍵で、ソ♭のすぐ左下にあります。",
-        "<b>手は固定。</b>親指をレ♭、人差し指をミ♭、中指をファ、薬指をソ♭に置くと、手を動かさずに4音全部に届きます。",
-        "<b>1拍目は休む。</b>ミ♭・レ♭は短く2つ「タン・タ」で入って、小節の頭は1拍お休み。2・3拍目にソ♭・ソ♭（後半はファ・ファ）が来ます。休むところで数えるのがコツ。",
-        "<b>同じ形の繰り返し。</b>ソ♭のフレーズ、ファのフレーズ、最後にソ♭へ戻っておわり。形を1つ覚えれば全部弾けます。",
-        "<b>間違えても大丈夫。</b>判定は止まらず待ってくれます。次に弾く音は光り続けているので、落ち着いて探して。"
-      ],
-      state:{pos:0,completed:false,streak:0,best:0,miss:0,loops:0,bpm:96}
     },
     { id:"tulip", title:"チューリップ",
       meta:'ハ長調 ／ 4分の4拍子 ／ <b>右手メロディ</b>',
