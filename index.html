@@ -229,6 +229,7 @@
   .staff .beam{fill:var(--ink)}
   .staff .dot{fill:var(--ink)}
   .staff .keyflat{font-size:46px;font-weight:700}
+  .staff .rest{font-size:54px;text-anchor:middle}
   .staff text{fill:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;
     paint-order:stroke;stroke:var(--panel2);stroke-width:3px;stroke-linejoin:round}
   .staff .phrase-label{font-size:19px;font-weight:900;fill:var(--sub)}
@@ -293,7 +294,7 @@
 
   <div class="mode-tabs" role="group" aria-label="モードの切り替え">
     <button type="button" id="modeFlowBtn" aria-pressed="true">いつもの練習フロー<span class="sub">姿勢から振り返りまで、8ステップ</span></button>
-    <button type="button" id="modeSongBtn" aria-pressed="false">曲練習<span class="sub">きらきら星・ハッピーバースデー</span></button>
+    <button type="button" id="modeSongBtn" aria-pressed="false">曲練習<span class="sub">きらきら星・ハッピーバースデー・猫踏んじゃった</span></button>
   </div>
 
 
@@ -336,6 +337,7 @@
     <div class="song-picker" role="group" aria-label="曲の選択">
       <button type="button" data-song-id="twinkle" aria-pressed="true">きらきら星<span class="sub">42音 ／ 4分の4拍子 ／ 黒鍵なし</span></button>
       <button type="button" data-song-id="birthday" aria-pressed="false">ハッピーバースデー<span class="sub">25音 ／ 4分の3拍子 ／ シ♭だけ黒鍵</span></button>
+      <button type="button" data-song-id="neko" aria-pressed="false">猫踏んじゃった<span class="sub">28音 ／ 4分の4拍子 ／ ファ以外は黒鍵</span></button>
     </div>
     <div class="song-head">
       <h2 id="songTitle">きらきら星</h2>
@@ -1042,6 +1044,42 @@
         "<b>間違えても大丈夫。</b>判定は止まらず待ってくれます。次に弾く音は光り続けているので、落ち着いて探して。"
       ],
       state:{pos:0,completed:false,streak:0,best:0,miss:0,loops:0,bpm:90}
+    },
+    { id:"neko", title:"猫踏んじゃった",
+      meta:'変ト長調 ／ 4分の4拍子 ／ <b>右手メロディ</b>',
+      lede:'使う音は <b>ミ♭・レ♭・ソ♭・ファ</b> の4つだけ。本来の調なので、ファ以外は全部黒鍵です。'+
+        '五線譜の音符の下にドレミが書いてあるので、読めなくても大丈夫。'+
+        '<b>光っている音が「次に弾く音」</b>です。MIDIキーボードでも、下の鍵盤タップでも判定します。',
+      staffNote:"音符の下がドレミ。𝄽は1拍休む印で、線でつながったミ♭・レ♭は短く2つ弾きます。五線の左に♭が6つ並ぶのは変ト長調の印で、ミ・レ・ソは半音下げて黒鍵で弾きます。弾けた音は緑に変わります。",
+      startFeedback:"光っている「ミ♭」から。最初は短く2回、「タン・タ」で入ります。速さは自由、自分のペースで1音ずつ。MIDIキーボードを繋げば実機でも判定します。",
+      firstHint:"最初は黒鍵のミ♭から、短く2回",
+      beatsPerBar:4, timeSig:[4,4], keyFlats:6,
+      jp:{61:"レ♭",63:"ミ♭",65:"ファ",66:"ソ♭"},
+      steps:{61:29,63:30,65:31,66:32},
+      bars:[
+        [[63,0.5],[61,0.5]],
+        [[0,1],[66,1],[66,1],[63,0.5],[61,0.5]],
+        [[0,1],[66,1],[66,1],[63,0.5],[61,0.5]],
+        [[0,1],[66,1],[0,1],[66,1]],
+        [[0,1],[65,1],[65,1],[63,0.5],[61,0.5]],
+        [[0,1],[65,1],[65,1],[63,0.5],[61,0.5]],
+        [[0,1],[65,1],[65,1],[63,0.5],[61,0.5]],
+        [[0,1],[65,1],[0,1],[65,1]],
+        [[0,1],[66,1],[66,1],[0,1]]
+      ],
+      systems:[[0,1,2,3],[4,5,6,7,8]],
+      systemLabels:[
+        "1段目：ソ♭のフレーズ",
+        "2段目：ファのフレーズ → ソ♭でおわり"
+      ],
+      tips:[
+        "<b>黒鍵の場所。</b>ミ♭・レ♭は、2つ並んだ黒鍵を右から左へ。ソ♭は3つ並んだ黒鍵の一番左。ファだけ白鍵で、ソ♭のすぐ左下にあります。",
+        "<b>手は固定。</b>親指をレ♭、人差し指をミ♭、中指をファ、薬指をソ♭に置くと、手を動かさずに4音全部に届きます。",
+        "<b>1拍目は休む。</b>ミ♭・レ♭は短く2つ「タン・タ」で入って、小節の頭は1拍お休み。2・3拍目にソ♭・ソ♭（後半はファ・ファ）が来ます。休むところで数えるのがコツ。",
+        "<b>同じ形の繰り返し。</b>ソ♭のフレーズ、ファのフレーズ、最後にソ♭へ戻っておわり。形を1つ覚えれば全部弾けます。",
+        "<b>間違えても大丈夫。</b>判定は止まらず待ってくれます。次に弾く音は光り続けているので、落ち着いて探して。"
+      ],
+      state:{pos:0,completed:false,streak:0,best:0,miss:0,loops:0,bpm:96}
     }
   ];
   SONGS.forEach(function(s){
@@ -1051,7 +1089,8 @@
       s.barStarts.push(total);
       var beatInBar=0;
       bar.forEach(function(pair){
-        s.notes.push({midi:pair[0],bar:bi,beatInBar:beatInBar,beats:pair[1],startBeat:total});
+        if(pair[0]) /* 0 = rest: advances time, but is not a judged note */
+          s.notes.push({midi:pair[0],bar:bi,beatInBar:beatInBar,beats:pair[1],startBeat:total});
         beatInBar+=pair[1]; total+=pair[1];
       });
       s.barBeats.push(beatInBar);
@@ -1104,14 +1143,15 @@
   function renderStaff(){
     var html="", noteIdx=0;
     song.systems.forEach(function(bars,sys){
-      var startX=(sys===0&&song.keyFlats)?112:92;
+      var startX=(sys===0&&song.keyFlats)?86+song.keyFlats*16:92;
       var weights=bars.map(function(bi){
         return song.barBeats[bi]>=song.beatsPerBar?1:0.68;
       });
       var weightSum=weights.reduce(function(a,b){ return a+b; },0);
       var unit=(712-startX)/weightSum;
       var seq=bars.reduce(function(acc,bi){
-        return acc.concat(song.bars[bi].map(function(p){ return jpOf(p[0]); }));
+        return acc.concat(song.bars[bi].filter(function(p){ return p[0]; })
+          .map(function(p){ return jpOf(p[0]); }));
       },[]).join("・");
       var s='<svg class="staff" viewBox="0 0 720 205" role="img" aria-label="ト音記号の五線譜。'+
         song.systemLabels[sys]+'。'+seq+'">';
@@ -1120,10 +1160,14 @@
         s+='<line class="line" x1="8" x2="712" y1="'+y+'" y2="'+y+'"/>';
       });
       s+='<text class="clef" x="2" y="132">𝄞</text>';
-      if(song.keyFlats)
-        s+='<text class="keyflat" x="58" y="97" text-anchor="middle">♭</text>';
+      if(sys===0&&song.keyFlats){
+        var flatSteps=[34,37,33,36,32,35]; /* B♭ E♭ A♭ D♭ G♭ C♭ */
+        for(var fi=0;fi<song.keyFlats;fi++)
+          s+='<text class="keyflat" x="'+(56+fi*16)+'" y="'+(stepY(flatSteps[fi])+9)+
+             '" text-anchor="middle">♭</text>';
+      }
       if(sys===0){
-        var tx=song.keyFlats?88:72;
+        var tx=song.keyFlats?66+song.keyFlats*16:72;
         s+='<text class="timesig" x="'+tx+'" y="88">'+song.timeSig[0]+'</text>'+
            '<text class="timesig" x="'+tx+'" y="120">'+song.timeSig[1]+'</text>';
       }
@@ -1136,9 +1180,14 @@
         var wSum=ws.reduce(function(a,b){ return a+b; },0);
         var cum=0, placed=[];
         barNotes.forEach(function(pair,ni){
-          var midi=pair[0], beats=pair[1], step=trebleStep(midi), y=stepY(step);
+          var midi=pair[0], beats=pair[1];
           var x=barX+16+((cum+ws[ni]/2)/wSum)*(barW-32);
           cum+=ws[ni];
+          if(!midi){ /* quarter rest */
+            s+='<text class="rest" x="'+x+'" y="112">𝄽</text>';
+            return;
+          }
+          var step=(song.steps&&song.steps[midi])||trebleStep(midi), y=stepY(step);
           var dir=step>=34?-1:1; /* stem down from the middle line up */
           placed.push({idx:noteIdx,x:x,y:y,dir:dir,beats:beats,
             stemX:x+(dir>0?10:-10),stemEndY:y-dir*46});
