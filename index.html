@@ -973,25 +973,30 @@
       }catch(e){}
     }
   }
-  /* ページの音のオン/オフは、リロードしても前回のままになるよう保存する。
+  /* ページの音のオン/オフや、いつもの練習／曲練習の選択は、リロードしても
+     前回のままになるよう保存する。
      localStorageを主に、使えない環境ではクッキーにフォールバックする。 */
-  var SOUND_KEY="pianolian-xi:page-sound";
-  function loadSoundPref(){
+  function loadPref(key,cookieName){
     try{
-      var v=window.localStorage.getItem(SOUND_KEY);
-      if(v==="on") return true;
-      if(v==="off") return false;
+      var v=window.localStorage.getItem(key);
+      if(v!=null) return v;
     }catch(e){}
-    var m=document.cookie.match(/(?:^|;\s*)pianolian-xi-page-sound=(on|off)(?:;|$)/);
-    return !!(m&&m[1]==="on");
+    var m=document.cookie.match(new RegExp("(?:^|;\\s*)"+cookieName+"=([^;]*)"));
+    return m?decodeURIComponent(m[1]):null;
   }
-  function saveSoundPref(){
-    var v=midiSound?"on":"off";
-    try{ window.localStorage.setItem(SOUND_KEY,v); }catch(e){}
+  function savePref(key,cookieName,value){
+    try{ window.localStorage.setItem(key,value); }catch(e){}
     try{
-      document.cookie="pianolian-xi-page-sound="+v+
+      document.cookie=cookieName+"="+encodeURIComponent(value)+
         "; max-age="+(60*60*24*365)+"; path=/; SameSite=Lax";
     }catch(e){}
+  }
+  var SOUND_KEY="pianolian-xi:page-sound";
+  function loadSoundPref(){
+    return loadPref(SOUND_KEY,"pianolian-xi-page-sound")==="on";
+  }
+  function saveSoundPref(){
+    savePref(SOUND_KEY,"pianolian-xi-page-sound",midiSound?"on":"off");
   }
   function applySoundPref(){
     midiSoundBtn.setAttribute("aria-pressed",midiSound?"true":"false");
@@ -1809,6 +1814,7 @@
     suppressAutoScroll=false;
     saveSongState();
     song=found; NOTES=song.notes; TOTAL_BEATS=song.totalBeats;
+    savePref("pianolian-xi:song","pianolian-xi-song",song.id);
     loadSongState();
     applySong(pos>0&&!completed
       ? "「"+song.title+"」の続きから。次は「"+jpOf(NOTES[pos].midi)+"」です。"
@@ -1819,8 +1825,9 @@
     b.onclick=function(){ selectSong(b.getAttribute("data-song-id")); };
   });
 
-  function setMode(mode){
+  function setMode(mode,initial){
     appMode=mode;
+    savePref("pianolian-xi:mode","pianolian-xi-mode",mode);
     document.getElementById("modeFlowBtn").setAttribute("aria-pressed",mode==="flow"?"true":"false");
     document.getElementById("modeSongBtn").setAttribute("aria-pressed",mode==="song"?"true":"false");
     document.querySelectorAll(".flow-only").forEach(function(el){
@@ -1830,6 +1837,7 @@
     if(mode!=="song"){ stopPlayback(false); stopMetro(); }
     else{
       refreshMelody();
+      if(initial) return; /* リロード直後はページ先頭のまま */
       if(pos>0&&!completed) maybeAutoScroll(true); /* 続きの段へ */
       else document.getElementById("songMode").scrollIntoView({behavior:"smooth",block:"start"});
     }
@@ -1837,8 +1845,17 @@
   document.getElementById("modeFlowBtn").onclick=function(){ setMode("flow"); };
   document.getElementById("modeSongBtn").onclick=function(){ setMode("song"); };
 
-  loadSongState();
-  applySong(song.startFeedback);
+  /* 前回選んでいた曲とモード（いつもの練習／曲練習）を復元する */
+  (function restoreSongAndMode(){
+    var savedSongId=loadPref("pianolian-xi:song","pianolian-xi-song");
+    SONGS.forEach(function(s){
+      if(s.id===savedSongId){ song=s; NOTES=song.notes; TOTAL_BEATS=song.totalBeats; }
+    });
+    loadSongState();
+    applySong(song.startFeedback);
+    var savedMode=loadPref("pianolian-xi:mode","pianolian-xi-mode");
+    setMode(savedMode==="song"?"song":"flow",true);
+  })();
 
 
   /* ---------- render ---------- */
